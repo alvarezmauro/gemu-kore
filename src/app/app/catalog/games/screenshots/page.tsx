@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { redirect, notFound } from "next/navigation";
-import { ApplicationShell } from "@/components/layout/application-shell";
 import { PageContainer } from "@/components/layout/page-container";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
@@ -33,6 +32,7 @@ export default async function ScreenshotsPage({
     if (result.status === "NOT_FOUND") notFound();
     return (
       <AuthCard
+        embedded
         title="Screenshots unavailable"
         description="We couldn't load this release gallery. Please try again."
       >
@@ -41,32 +41,17 @@ export default async function ScreenshotsPage({
     );
   }
   return (
-    <ApplicationShell
-      context="Catalog administration"
-      items={[
-        { label: "Your collection", href: "/app", icon: "overview" },
-        {
-          label: "Game catalog",
-          href: "/app/catalog/games",
-          icon: "forms",
-          current: true,
-        },
-      ]}
-    >
-      <PageContainer>
-        <PageHeader
-          title="Release screenshots"
-          description={result.release.name}
-        />
-        <Button asChild variant="outline">
-          <Link
-            href={`/app/catalog/games?kind=release&id=${result.release.id}`}
-          >
-            Back to release catalog
-          </Link>
-        </Button>
-        <ScreenshotManager release={result.release} gallery={result.gallery} />
-      </PageContainer>
-    </ApplicationShell>
+    <PageContainer>
+      <PageHeader
+        title="Release screenshots"
+        description={result.release.name}
+      />
+      <Button asChild variant="outline">
+        <Link href={`/app/catalog/games?kind=release&id=${result.release.id}`}>
+          Back to release catalog
+        </Link>
+      </Button>
+      <ScreenshotManager release={result.release} gallery={result.gallery} />
+    </PageContainer>
   );
 }

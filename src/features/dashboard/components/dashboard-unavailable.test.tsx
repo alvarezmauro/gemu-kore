@@ -18,3 +18,21 @@ it("shows a retry without presenting failed counts as an empty collection", () =
     screen.queryByText("Your collection starts here"),
   ).not.toBeInTheDocument();
 });
+
+it("keeps an unavailable page inside the persistent workspace landmarks", () => {
+  const { container } = render(
+    <>
+      <header>Workspace header</header>
+      <main id="main-content">
+        <DashboardUnavailable embedded />
+      </main>
+    </>,
+  );
+  expect(screen.getAllByRole("main")).toHaveLength(1);
+  expect(container.querySelectorAll("header")).toHaveLength(1);
+  expect(container.querySelectorAll("#main-content")).toHaveLength(1);
+  expect(
+    screen.getByRole("heading", { name: "Overview unavailable" }),
+  ).toBeVisible();
+  expect(screen.getByRole("button", { name: "Sign out" })).toBeVisible();
+});

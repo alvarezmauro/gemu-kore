@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { redirect, notFound } from "next/navigation";
-import { ApplicationShell } from "@/components/layout/application-shell";
 import { PageContainer } from "@/components/layout/page-container";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
@@ -27,6 +26,7 @@ export default async function TrailerPage({
     if (result.status === "NOT_FOUND") notFound();
     return (
       <AuthCard
+        embedded
         title="Trailer unavailable"
         description="We couldn't load this catalog trailer. Please try again."
       >
@@ -35,32 +35,19 @@ export default async function TrailerPage({
     );
   }
   return (
-    <ApplicationShell
-      context="Catalog administration"
-      items={[
-        { label: "Your collection", href: "/app", icon: "overview" },
-        {
-          label: "Game catalog",
-          href: "/app/catalog/games",
-          icon: "forms",
-          current: true,
-        },
-      ]}
-    >
-      <PageContainer>
-        <PageHeader title="Catalog trailer" description={result.record.label} />
-        <Button asChild variant="outline">
-          <Link
-            href={`/app/catalog/games?kind=${result.record.kind}&id=${result.record.id}`}
-          >
-            Back to game catalog
-          </Link>
-        </Button>
-        <TrailerEditor
-          key={`${result.record.kind}-${result.record.id}`}
-          record={result.record}
-        />
-      </PageContainer>
-    </ApplicationShell>
+    <PageContainer>
+      <PageHeader title="Catalog trailer" description={result.record.label} />
+      <Button asChild variant="outline">
+        <Link
+          href={`/app/catalog/games?kind=${result.record.kind}&id=${result.record.id}`}
+        >
+          Back to game catalog
+        </Link>
+      </Button>
+      <TrailerEditor
+        key={`${result.record.kind}-${result.record.id}`}
+        record={result.record}
+      />
+    </PageContainer>
   );
 }

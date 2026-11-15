@@ -28,6 +28,9 @@
   --sidebar-foreground: #fff1f6;
   --workspace-gap: clamp(1rem, 1.8vw, 1.75rem);
   --workspace-padding: clamp(1rem, 2vw, 1.75rem);
+  --workspace-surface:
+    radial-gradient(ellipse at 30% 44%, #89244370, transparent 68%),
+    linear-gradient(115deg, #5e192c, #461425 85%);
   position: relative;
   isolation: isolate;
   width: 100%;
@@ -37,13 +40,12 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: var(--workspace-gap);
-  background:
-    radial-gradient(ellipse at 30% 44%, #89244370, transparent 68%),
-    linear-gradient(115deg, #5e192c, #461425 85%);
+  background: var(--workspace-surface);
+  background-attachment: fixed;
   color: var(--foreground);
 }
 .dark .application-shell {
-  background:
+  --workspace-surface:
     radial-gradient(ellipse at 30% 44%, #72203d65, transparent 68%),
     linear-gradient(115deg, #59182d, #411323 85%);
 }
@@ -226,12 +228,42 @@
   min-height: 0;
 }
 .workspace-header {
+  position: sticky;
+  top: var(--workspace-padding);
+  z-index: 30;
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   min-height: 4rem;
   padding-bottom: 1rem;
+}
+.workspace-header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--workspace-padding)) calc(-1 * var(--workspace-padding))
+    0;
+  pointer-events: none;
+  /* Match the viewport-anchored workspace without a rectangular header edge.
+     The bottom padding supplies the fade before content reaches the controls. */
+  background: var(--workspace-surface);
+  background-attachment: fixed;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 1rem), transparent);
+}
+.workspace-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -0.625rem;
+  height: 1.25rem;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 0, #19071030, transparent 70%);
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+.workspace-header[data-scrolled="true"]::after {
+  opacity: 1;
 }
 .workspace-identity {
   display: flex;
@@ -1147,7 +1179,7 @@
 }
 @media (min-width: 64rem) and (max-height: 55rem) {
   .application-shell {
-    padding: 1.125rem;
+    --workspace-padding: 1.125rem;
   }
   .workspace-header {
     min-height: 3.75rem;

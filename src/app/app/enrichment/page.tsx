@@ -1,5 +1,4 @@
 import { notFound, redirect } from "next/navigation";
-import { ApplicationShell } from "@/components/layout/application-shell";
 import { PageContainer } from "@/components/layout/page-container";
 import { PageHeader } from "@/components/layout/page-header";
 import { AuthCard } from "@/features/auth/components/auth-card";
@@ -25,6 +24,7 @@ export default async function EnrichmentPage({
     if (result.status === "NOT_FOUND") notFound();
     return (
       <AuthCard
+        embedded
         title="Metadata review unavailable"
         description="We couldn't load this review. Your catalog and copy draft have not been changed. Try again later or continue adding your copy manually."
       >
@@ -33,29 +33,19 @@ export default async function EnrichmentPage({
     );
   }
   return (
-    <ApplicationShell
-      context="Your collection"
-      items={[
-        { label: "Your collection", href: "/app", icon: "overview" },
-        { label: "Browse collection", href: "/app/collection", icon: "cards" },
-        { label: "Add game", href: "/app/games/new", icon: "forms" },
-        { label: "Add accessory", href: "/app/accessories/new", icon: "forms" },
-      ]}
-    >
-      <PageContainer>
-        <PageHeader
-          title="Review metadata"
-          description="Find supported facts, compare suggestions, and choose what belongs in the shared catalog."
-        />
-        <EnrichmentReviewPanel
-          key={
-            result.review?.id ??
-            `${result.target.target.kind}:${result.target.target.id}`
-          }
-          initialTarget={result.target}
-          initialReview={result.review}
-        />
-      </PageContainer>
-    </ApplicationShell>
+    <PageContainer>
+      <PageHeader
+        title="Review metadata"
+        description="Find supported facts, compare suggestions, and choose what belongs in the shared catalog."
+      />
+      <EnrichmentReviewPanel
+        key={
+          result.review?.id ??
+          `${result.target.target.kind}:${result.target.target.id}`
+        }
+        initialTarget={result.target}
+        initialReview={result.review}
+      />
+    </PageContainer>
   );
 }

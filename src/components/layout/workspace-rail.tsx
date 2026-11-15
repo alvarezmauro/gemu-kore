@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import { motion } from "motion/react";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -8,17 +8,23 @@ import { HamburgerIcon } from "@/components/ui/hamburger-icon";
 import { useMotionAllowed } from "@/lib/motion/use-motion-preference";
 import { dockTransition } from "@/lib/motion/tokens";
 import { Navigation, type NavigationItem } from "./navigation";
+import { useWorkspaceSidebarState } from "./workspace-sidebar-state";
+import { useWorkspaceNavigation } from "./workspace-navigation";
 
 const desktopQuery = "(min-width: 64rem)";
 
 export function WorkspaceRail({
-  items,
-  action,
+  items: fallbackItems,
+  action: fallbackAction,
 }: {
-  items: readonly NavigationItem[];
+  items?: readonly NavigationItem[];
   action?: ReactNode;
 }) {
-  const [expanded, setExpanded] = useState(true);
+  const { items, action } = useWorkspaceNavigation(
+    fallbackItems,
+    fallbackAction,
+  );
+  const [expanded, setExpanded] = useWorkspaceSidebarState();
   const motionAllowed = useMotionAllowed();
   const navigationId = useId();
   const rail = useRef<HTMLElement>(null);
@@ -28,9 +34,8 @@ export function WorkspaceRail({
   useEffect(() => {
     if (!window.matchMedia) return;
     const desktop = window.matchMedia(desktopQuery);
-    const closeOnMobile = () => {
+    const releaseFocusOnMobile = () => {
       if (desktop.matches) return;
-      setExpanded(false);
       // Hiding a focused control can clear activeElement before this callback.
       if (
         focusedWithin.current ||
@@ -40,8 +45,8 @@ export function WorkspaceRail({
         document.getElementById("main-content")?.focus();
       }
     };
-    desktop.addEventListener("change", closeOnMobile);
-    return () => desktop.removeEventListener("change", closeOnMobile);
+    desktop.addEventListener("change", releaseFocusOnMobile);
+    return () => desktop.removeEventListener("change", releaseFocusOnMobile);
   }, []);
 
   const ToggleIcon = expanded ? PanelLeftClose : PanelLeftOpen;

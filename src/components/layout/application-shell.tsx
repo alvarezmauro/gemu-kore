@@ -5,6 +5,7 @@ import { MobileNavigation } from "./mobile-navigation";
 import Link from "next/link";
 import { Gamepad2 } from "lucide-react";
 import { WorkspaceRail } from "./workspace-rail";
+import { WorkspaceHeader } from "./workspace-header";
 
 export function ApplicationShell({
   children,
@@ -15,7 +16,7 @@ export function ApplicationShell({
   railAction,
 }: {
   children: ReactNode;
-  items: readonly NavigationItem[];
+  items?: readonly NavigationItem[];
   context: string;
   headerActions?: ReactNode;
   dashboard?: boolean;
@@ -31,7 +32,7 @@ export function ApplicationShell({
       </a>
       <WorkspaceRail items={items} action={railAction} />
       <div className="workspace-body">
-        <header className="workspace-header">
+        <WorkspaceHeader>
           <div className="workspace-identity">
             <MobileNavigation items={items} context={context} />
             <Link
@@ -56,7 +57,7 @@ export function ApplicationShell({
             {headerActions}
             <ThemeMenu compact />
           </div>
-        </header>
+        </WorkspaceHeader>
         <main
           id="main-content"
           tabIndex={-1}

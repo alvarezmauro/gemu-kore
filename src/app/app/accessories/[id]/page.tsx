@@ -1,9 +1,7 @@
 import { redirect, notFound } from "next/navigation";
-import { ApplicationShell } from "@/components/layout/application-shell";
 import { PageContainer } from "@/components/layout/page-container";
 import { AuthCard } from "@/features/auth/components/auth-card";
 import { SignOutButton } from "@/features/auth/components/sign-out-button";
-import { PaletteTrigger } from "@/features/search/components/command-palette";
 import { getAccessoryCopyPageData } from "@/features/accessories/copy-queries.server";
 import { AccessoryCopy } from "@/features/accessories/components/accessory-copy";
 export const dynamic = "force-dynamic";
@@ -35,6 +33,7 @@ export default async function AccessoryPage({
     if (result.status === "NOT_FOUND") notFound();
     return (
       <AuthCard
+        embedded
         title="Accessory unavailable"
         description="We couldn't load this copy right now. Please try again."
       >
@@ -43,39 +42,14 @@ export default async function AccessoryPage({
     );
   }
   return (
-    <ApplicationShell
-      context="Your collection"
-      headerActions={<PaletteTrigger compact />}
-      items={[
-        { label: "Your collection", href: "/app", icon: "overview" },
-        {
-          label: "Browse collection",
-          href: "/app/collection",
-          icon: "cards",
-          current: true,
-        },
-        ...(result.canManage
-          ? [
-              {
-                label: "Add accessory",
-                href: "/app/accessories/new",
-                icon: "forms" as const,
-              },
-            ]
-          : []),
-        { label: "Locations", href: "/app/locations", icon: "locations" },
-        { label: "Photos", href: "/app/media", icon: "photos" },
-      ]}
-    >
-      <PageContainer>
-        <AccessoryCopy
-          detail={result.detail}
-          presentation={result.presentation}
-          models={result.models}
-          locations={result.locations}
-          canManage={result.canManage}
-        />
-      </PageContainer>
-    </ApplicationShell>
+    <PageContainer>
+      <AccessoryCopy
+        detail={result.detail}
+        presentation={result.presentation}
+        models={result.models}
+        locations={result.locations}
+        canManage={result.canManage}
+      />
+    </PageContainer>
   );
 }

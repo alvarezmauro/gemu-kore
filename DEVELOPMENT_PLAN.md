@@ -2212,6 +2212,38 @@ Verification: lint, typecheck, production builds, changed-file formatting and wh
 
 ---
 
+## TASK 17.6 — Navigation state and visible top navigation
+
+Authorized directly by the user's 2026-11-12 request. Scoped follow-up to Task 17.5: preserve the chosen expanded/collapsed desktop sidebar state across private page navigation and keep the top navigation visible while scrolling on desktop and mobile.
+
+Implementation: retain sidebar presentation state in a client provider within the shared authorized private layout, leaving page shells and destination authorization server-rendered. Crossing the mobile breakpoint retains the desktop preference while releasing focus from hidden controls. Preserve the mobile sheet and explicit toggle/Escape behavior. Make the workspace header sticky with an opaque workspace surface. Fresh document loads retain the existing expanded default; no browser storage, dependencies, schema, data or authorization changes.
+
+Status: **Completed 2026-11-12.** Updated `DESIGN.md`, added real-route navigation coverage, and expanded shared-shell browser coverage for scrolling in both themes.
+
+Verification: lint, typecheck, production builds, changed-file formatting and whitespace checks pass. All 1,495 unit/component cases pass across the full run and a serial rerun of two files after four host-load timeout/cascading failures. All 20 desktop/mobile browser cases pass: 18 shared-shell cases and two real-route navigation journeys covering collapsed/expanded navigation, browser Back and mobile breakpoint retention. Corrected test fixture cleanup between browser projects before the final two-case pass. Reviewed sticky-header desktop/mobile screenshots in light/dark appearances. Browser integration uses disposable PostgreSQL/MinIO; standalone database suites were not repeated for this presentation-only change.
+
+---
+
+## TASK 17.7 — Consistent workspace navigation
+
+Authorized directly by the user's 2026-11-12 request to keep the sidebar options identical to `/app` on every private page. Use one role-aware destination list and Add item action supplied by the authorized private layout, preserve dashboard labels/icons/order and sidebar state, highlight the active parent section, and use the same list in the mobile sheet. Remove page-specific sidebar lists without changing destination authorization, page content, schema or dependencies.
+
+Status: **Completed 2026-11-12.** All 22 private pages now consume the dashboard navigation supplied by the shared authorized layout, including the existing role-aware Add item control. Desktop and mobile retain identical destination labels, icons and order for the same role; pathname-based selection highlights collection and catalog parent sections on nested pages. The design preview retains its standalone navigation. Updated `DESIGN.md`. No dependency, schema, data, authentication or destination-authorization changes.
+
+Verification: lint, typecheck, production builds, changed-file formatting and whitespace checks pass. All 1,512 unit/component cases pass across the full run and serial reruns of three unrelated suites that hit test/setup timeouts under host load. Added 17 navigation definition/active-section cases. All 18 desktop/mobile browser cases pass across the full run and one isolated rerun of the existing desktop animation sampling check. New journeys compare dashboard menus across collection, search, location, defect, photo, creation, catalog and publication settings pages for ADMIN/EDITOR/VIEWER, including active highlights and Add item availability. Existing dashboard tests retain JavaScript-free rendering, role revocation, responsive fit, carousel, animation and image-fallback coverage. Browser fixtures use disposable PostgreSQL/MinIO; standalone database integration suites were not repeated for this presentation-only change.
+
+---
+
+## TASK 17.8 — Persistent application shell
+
+Authorized directly by the user's 2026-11-13 report that navigation remounts the sidebar/header and replays the hamburger animation. Move the shell itself into the existing authorized private layout and remove page-level shell wrappers. Keep page data/authorization on the server, route-specific header context and dashboard sizing, the shared menu, sidebar state, mobile sheet behavior and standalone design preview. Update route presentation in place without replacing navigation DOM nodes.
+
+Status: **Completed 2026-11-13.** The shared private layout now owns the mounted application shell, and all 22 pages return only their server-rendered content. A small client presentation boundary updates route context, header actions and dashboard sizing in place. The same sidebar, header, main landmark, hamburger, brand, search and Add item nodes survive client-side navigation. Embedded page error cards and recovery retain that shell without duplicate headers or main landmarks; an unavailable initial access check retains the standalone failure page. Existing server authorization, role-aware navigation, mobile close/focus behavior and design preview remain intact. No dependency, schema or authorization-policy changes.
+
+Verification: lint, typecheck, production builds, formatting and whitespace checks pass. All 1,513 unit/component cases pass across the full 1,512-case run and focused error/auth component checks including the new embedded-error landmark test. All 24 distinct desktop/mobile browser cases pass across full/focused runs, including four normal/reduced-motion journeys that prove DOM identity and zero desktop hamburger transition events, two error/recovery journeys, all-role navigation, sidebar state, JavaScript-free rendering, revoked access, dashboard fit, carousel and image fallbacks. Corrected the existing dashboard animation probe to sample actual middle-of-fade frames after React commits, preserving its intermediate-opacity and synchronized-label assertions instead of sampling an unstarted animation after an arbitrary wall-clock delay. The final rebuilt-app run passes all eight selected identity, recovery and dashboard-fit cases. Browser fixtures use disposable PostgreSQL/MinIO; no database/service changes required standalone integration suites.
+
+---
+
 # PHASE 18 — Public Collection / Digital Museum
 
 All Phase 18 tasks follow the [Public Privacy Architecture](docs/architecture/PUBLIC_PRIVACY_ARCHITECTURE.md). Its implementation handoff assigns prerequisite publication/settings commands and writer coordination to Task 18.2, private administrator settings/review controls to Task 18.3, contextual public media/component approval completion to Task 18.5, and indexing/review work to Tasks 18.6–18.7. Expose only capabilities whose applicable gates are implemented and verified; public defaults remain disabled during development.

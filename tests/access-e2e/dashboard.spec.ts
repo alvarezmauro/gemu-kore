@@ -419,10 +419,21 @@ test("reference dashboard fits desktop viewports and its carousel reaches every 
   // Sample both labels during the same collapse frame to catch instant hiding.
   const fading = await page.evaluate(async () => {
     document.querySelector<HTMLButtonElement>(".rail-toggle")!.click();
-    await new Promise((resolve) => setTimeout(resolve, 100));
-    return [".rail-add-label", ".rail-link-title"].map((selector) =>
-      Number(getComputedStyle(document.querySelector(selector)!).opacity),
-    );
+    // Sample the middle of the actual fade, after React has committed the
+    // toggle. A fixed wall-clock delay can run before the first frame on a
+    // busy browser host and mistake an unstarted animation for a regression.
+    const deadline = performance.now() + 1000;
+    let values: number[];
+    do {
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => resolve()),
+      );
+      values = [".rail-add-label", ".rail-link-title"].map((selector) =>
+        Number(getComputedStyle(document.querySelector(selector)!).opacity),
+      );
+      if (values[1] > 0.2 && values[1] < 0.8) return values;
+    } while (performance.now() < deadline);
+    return values;
   });
   expect(fading[0]).toBeGreaterThan(0);
   expect(fading[0]).toBeLessThan(1);

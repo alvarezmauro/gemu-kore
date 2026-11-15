@@ -1,6 +1,4 @@
-import { PaletteTrigger } from "@/features/search/components/command-palette";
 import { notFound, redirect } from "next/navigation";
-import { ApplicationShell } from "@/components/layout/application-shell";
 import { PageContainer } from "@/components/layout/page-container";
 import { PageHeader } from "@/components/layout/page-header";
 import { CopySelector } from "@/features/collection/components/copy-selector";
@@ -28,6 +26,7 @@ export default async function DefectsPage({
     if (result.status === "NOT_FOUND") notFound();
     return (
       <AuthCard
+        embedded
         title="Defects unavailable"
         description="We couldn't load defects right now. Please try again in a moment."
       >
@@ -36,57 +35,39 @@ export default async function DefectsPage({
     );
   }
   return (
-    <ApplicationShell
-      headerActions={<PaletteTrigger compact />}
-      context="Your collection"
-      items={[
-        { label: "Your collection", href: "/app", icon: "overview" },
-        { label: "Browse collection", href: "/app/collection", icon: "cards" },
-        { label: "Search", href: "/app/search", icon: "search" },
-        { label: "Locations", href: "/app/locations", icon: "locations" },
-        {
-          label: "Defects",
-          href: "/app/defects",
-          icon: "defects",
-          current: true,
-        },
-        { label: "Photos", href: "/app/media", icon: "photos" },
-      ]}
-    >
-      <PageContainer>
-        <PageHeader
-          title="Defects"
-          description="Keep a clear record of each physical copy's condition, including problems you've accepted or repaired."
-        />
-        {result.selected ? (
-          <>
-            <CopySelector
-              key={result.selected.id}
-              action="/app/defects"
-              id="defect-copy"
-              initial={{
-                items: result.items,
-                page: result.copyPage,
-                hasMore: result.hasMoreCopies,
-              }}
-              selected={result.selected}
-            />
-            <DefectManager
-              key={result.selected.id}
-              item={result.selected}
-              defects={result.defects}
-              canManage={result.canManage}
-            />
-          </>
-        ) : (
-          <EmptyState
-            headingLevel={2}
-            title="No collection items yet"
-            description="Defects belong to physical copies. Once a copy is in your collection, its condition can be recorded here."
+    <PageContainer>
+      <PageHeader
+        title="Defects"
+        description="Keep a clear record of each physical copy's condition, including problems you've accepted or repaired."
+      />
+      {result.selected ? (
+        <>
+          <CopySelector
+            key={result.selected.id}
+            action="/app/defects"
+            id="defect-copy"
+            initial={{
+              items: result.items,
+              page: result.copyPage,
+              hasMore: result.hasMoreCopies,
+            }}
+            selected={result.selected}
           />
-        )}
-        <SignOutButton />
-      </PageContainer>
-    </ApplicationShell>
+          <DefectManager
+            key={result.selected.id}
+            item={result.selected}
+            defects={result.defects}
+            canManage={result.canManage}
+          />
+        </>
+      ) : (
+        <EmptyState
+          headingLevel={2}
+          title="No collection items yet"
+          description="Defects belong to physical copies. Once a copy is in your collection, its condition can be recorded here."
+        />
+      )}
+      <SignOutButton />
+    </PageContainer>
   );
 }

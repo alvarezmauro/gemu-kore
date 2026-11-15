@@ -1,9 +1,7 @@
 import { redirect, notFound } from "next/navigation";
-import { ApplicationShell } from "@/components/layout/application-shell";
 import { PageContainer } from "@/components/layout/page-container";
 import { AuthCard } from "@/features/auth/components/auth-card";
 import { SignOutButton } from "@/features/auth/components/sign-out-button";
-import { PaletteTrigger } from "@/features/search/components/command-palette";
 import { getOwnedGamePageData } from "@/features/games/management-queries.server";
 import { GameDetail } from "@/features/games/components/game-detail";
 export const dynamic = "force-dynamic";
@@ -30,6 +28,7 @@ export default async function GamePage({
     if (result.status === "NOT_FOUND") notFound();
     return (
       <AuthCard
+        embedded
         title="Game unavailable"
         description="We couldn't load this copy right now. Please try again."
       >
@@ -38,43 +37,18 @@ export default async function GamePage({
     );
   }
   return (
-    <ApplicationShell
-      context="Your collection"
-      headerActions={<PaletteTrigger compact />}
-      items={[
-        { label: "Your collection", href: "/app", icon: "overview" },
-        {
-          label: "Browse collection",
-          href: "/app/collection",
-          icon: "cards",
-          current: true,
-        },
-        ...(result.canManage
-          ? [
-              {
-                label: "Add game",
-                href: "/app/games/new",
-                icon: "forms" as const,
-              },
-            ]
-          : []),
-        { label: "Locations", href: "/app/locations", icon: "locations" },
-        { label: "Photos", href: "/app/media", icon: "photos" },
-      ]}
-    >
-      <PageContainer>
-        <GameDetail
-          detail={result.detail}
-          packaging={result.packaging}
-          media={result.media}
-          provenance={result.provenance}
-          playtime={result.playtime}
-          trailer={result.trailer}
-          screenshots={result.screenshots}
-          locations={result.locations}
-          canManage={result.canManage}
-        />
-      </PageContainer>
-    </ApplicationShell>
+    <PageContainer>
+      <GameDetail
+        detail={result.detail}
+        packaging={result.packaging}
+        media={result.media}
+        provenance={result.provenance}
+        playtime={result.playtime}
+        trailer={result.trailer}
+        screenshots={result.screenshots}
+        locations={result.locations}
+        canManage={result.canManage}
+      />
+    </PageContainer>
   );
 }

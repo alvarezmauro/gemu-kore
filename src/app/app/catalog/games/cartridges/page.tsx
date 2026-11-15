@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ApplicationShell } from "@/components/layout/application-shell";
 import { PageContainer } from "@/components/layout/page-container";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
@@ -27,6 +26,7 @@ export default async function PackagingPage({
     if (result.status === "NOT_FOUND") notFound();
     return (
       <AuthCard
+        embedded
         title="Cartridges unavailable"
         description="We couldn't load this release. Please try again."
       >
@@ -35,32 +35,19 @@ export default async function PackagingPage({
     );
   }
   return (
-    <ApplicationShell
-      context="Catalog administration"
-      items={[
-        { label: "Your collection", href: "/app", icon: "overview" },
-        {
-          label: "Game catalog",
-          href: "/app/catalog/games",
-          icon: "forms",
-          current: true,
-        },
-      ]}
-    >
-      <PageContainer>
-        <PageHeader
-          title="Release cartridges"
-          description={result.data.release.name}
-        />
-        <Button asChild variant="outline">
-          <Link
-            href={`/app/catalog/games?kind=release&id=${result.data.release.id}`}
-          >
-            Back to release catalog
-          </Link>
-        </Button>
-        <CartridgeManager data={result.data} />
-      </PageContainer>
-    </ApplicationShell>
+    <PageContainer>
+      <PageHeader
+        title="Release cartridges"
+        description={result.data.release.name}
+      />
+      <Button asChild variant="outline">
+        <Link
+          href={`/app/catalog/games?kind=release&id=${result.data.release.id}`}
+        >
+          Back to release catalog
+        </Link>
+      </Button>
+      <CartridgeManager data={result.data} />
+    </PageContainer>
   );
 }

@@ -13,17 +13,19 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Navigation, type NavigationItem } from "./navigation";
+import { useWorkspaceNavigation } from "./workspace-navigation";
 
 // Matches the shell's Tailwind lg breakpoint (64rem).
 const desktopQuery = "(min-width: 64rem)";
 
 export function MobileNavigation({
-  items,
+  items: fallbackItems,
   context,
 }: {
-  items: readonly NavigationItem[];
+  items?: readonly NavigationItem[];
   context: string;
 }) {
+  const { items } = useWorkspaceNavigation(fallbackItems);
   const [open, setOpen] = useState(false);
   useEffect(() => {
     if (!open) return;

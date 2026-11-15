@@ -1,9 +1,5 @@
-import { PaletteTrigger } from "@/features/search/components/command-palette";
 import { redirect } from "next/navigation";
-import { ApplicationShell } from "@/components/layout/application-shell";
-import { AddItemMenu } from "@/components/layout/workspace-menu";
 import { DashboardUnavailable } from "@/features/dashboard/components/dashboard-unavailable";
-import { SignOutButton } from "@/features/auth/components/sign-out-button";
 import { getDashboardPageData } from "@/features/dashboard/queries.server";
 import { Dashboard } from "@/features/dashboard/components/dashboard";
 export const dynamic = "force-dynamic";
@@ -16,48 +12,7 @@ export default async function PrivateEntryPage() {
   if (result.status !== "authorized") {
     if (result.status === "UNAUTHENTICATED") redirect("/login");
     if (result.status === "DENIED") redirect("/access-denied");
-    return <DashboardUnavailable />;
+    return <DashboardUnavailable embedded />;
   }
-  return (
-    <ApplicationShell
-      context="Your collection"
-      dashboard
-      railAction={result.data.canManage ? <AddItemMenu /> : undefined}
-      headerActions={
-        <>
-          <PaletteTrigger dashboard />
-          <SignOutButton compact />
-        </>
-      }
-      items={[
-        {
-          label: "Your collection",
-          href: "/app",
-          icon: "overview",
-          current: true,
-        },
-        { label: "Browse collection", href: "/app/collection", icon: "cards" },
-        { label: "Search", href: "/app/search", icon: "search" },
-        { label: "Locations", href: "/app/locations", icon: "locations" },
-        { label: "Defects", href: "/app/defects", icon: "defects" },
-        { label: "Photos", href: "/app/media", icon: "photos" },
-        ...(result.data.role === "ADMIN"
-          ? [
-              {
-                label: "Manage console catalog",
-                href: "/app/catalog",
-                icon: "catalog" as const,
-              },
-              {
-                label: "Public collection",
-                href: "/app/settings/public",
-                icon: "public" as const,
-              },
-            ]
-          : []),
-      ]}
-    >
-      <Dashboard data={result.data} />
-    </ApplicationShell>
-  );
+  return <Dashboard data={result.data} />;
 }

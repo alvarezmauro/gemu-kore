@@ -225,8 +225,8 @@ test("dock supports keyboard focus, interrupted toggles, live reduced motion and
     page.getByRole("button", { name: "Open navigation" }),
   ).toBeVisible();
   await page.setViewportSize({ width: 1280, height: 800 });
-  await expect(rail).toHaveCSS("width", "72px");
-  await expect(icon).toHaveAttribute("data-state", "closed");
+  await expect(rail).toHaveCSS("width", "240px");
+  await expect(icon).toHaveAttribute("data-state", "open");
 });
 
 test("small screens and zoom-sized layouts stay usable in both themes", async ({
@@ -339,5 +339,41 @@ test("card identity and copy metadata wrap instead of being clipped at 320px", a
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
+  }
+});
+
+test("top navigation stays visible while scrolling on desktop and mobile", async ({
+  page,
+}, info) => {
+  await page.goto("/design-preview");
+  const header = page.locator(".workspace-header");
+  const topSpacing = await header.evaluate((element) =>
+    parseFloat(getComputedStyle(element).top),
+  );
+  for (const theme of ["Light", "Dark"] as const) {
+    await page.getByRole("button", { name: "Choose theme" }).click();
+    await page.getByRole("menuitemradio", { name: theme, exact: true }).click();
+    await page.evaluate(() =>
+      window.scrollTo(0, document.body.scrollHeight / 2),
+    );
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBeGreaterThan(100);
+    await expect(header).toBeInViewport({ ratio: 1 });
+    await expect(header).toHaveAttribute("data-scrolled", "true");
+    await expect
+      .poll(async () => (await header.boundingBox())!.y)
+      .toBe(topSpacing);
+    await expect(header).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await page.getByRole("button", { name: "Choose theme" }).click();
+    await expect(
+      page.getByRole("menuitemradio", { name: theme, exact: true }),
+    ).toBeVisible();
+    await page.keyboard.press("Escape");
+    await page.screenshot({
+      path: info.outputPath(`sticky-header-${theme}.png`),
+    });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(header).toHaveAttribute("data-scrolled", "false");
   }
 });

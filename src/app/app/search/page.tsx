@@ -1,6 +1,4 @@
-import { PaletteTrigger } from "@/features/search/components/command-palette";
 import { redirect } from "next/navigation";
-import { ApplicationShell } from "@/components/layout/application-shell";
 import { PageContainer } from "@/components/layout/page-container";
 import { PageHeader } from "@/components/layout/page-header";
 import { AuthCard } from "@/features/auth/components/auth-card";
@@ -16,6 +14,7 @@ export default async function SearchPage() {
     if (result.status === "DENIED") redirect("/access-denied");
     return (
       <AuthCard
+        embedded
         title="Search unavailable"
         description="We couldn't check your access right now. Please try again."
       >
@@ -24,26 +23,13 @@ export default async function SearchPage() {
     );
   }
   return (
-    <ApplicationShell
-      headerActions={<PaletteTrigger compact />}
-      context="Your collection"
-      items={[
-        { label: "Your collection", href: "/app", icon: "overview" },
-        { label: "Browse collection", href: "/app/collection", icon: "cards" },
-        { label: "Search", href: "/app/search", icon: "search", current: true },
-        { label: "Locations", href: "/app/locations", icon: "locations" },
-        { label: "Defects", href: "/app/defects", icon: "defects" },
-        { label: "Photos", href: "/app/media", icon: "photos" },
-      ]}
-    >
-      <PageContainer>
-        <PageHeader
-          title="Search"
-          description="Find the consoles, games and accessories you own, including the details of each physical copy."
-        />
-        <CollectionWorkspace options={result.options} />
-        <SignOutButton />
-      </PageContainer>
-    </ApplicationShell>
+    <PageContainer>
+      <PageHeader
+        title="Search"
+        description="Find the consoles, games and accessories you own, including the details of each physical copy."
+      />
+      <CollectionWorkspace options={result.options} />
+      <SignOutButton />
+    </PageContainer>
   );
 }
