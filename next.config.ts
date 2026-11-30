@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    agentUpgrade: "security",
+  },
   // The Docker image packages the traced server; ordinary local builds retain
   // the existing pnpm start workflow.
   output: process.env.GEMUKORE_STANDALONE === "1" ? "standalone" : undefined,
