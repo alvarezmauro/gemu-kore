@@ -1,5 +1,7 @@
 # Console seed coverage — Task 8.3
 
+Current expansion: **4 companies, 21 markets, 19 platforms and 90 hardware entries**. [Mega Drive coverage](MEGA_DRIVE_COVERAGE.md) records the 2026-11-30 regional expansion and remaining gaps. Earlier task counts below are historical.
+
 Reviewed on **2026-10-15**. The version-1 inputs contain **4 companies, 5 commercial markets, 19 console platforms and 35 physical hardware entries**. They cover every platform family listed in Task 8.3 using the [existing seed contract](README.md). These files are catalog inputs; no database applicator or automatic import is implemented.
 
 ## Included hardware

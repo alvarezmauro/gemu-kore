@@ -4,7 +4,6 @@ import { PageContainer } from "@/components/layout/page-container";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { AuthCard } from "@/features/auth/components/auth-card";
-import { SignOutButton } from "@/features/auth/components/sign-out-button";
 import { getPlaytimePageData } from "@/features/games/playtime-queries.server";
 import { PlaytimeEditor } from "@/features/games/components/playtime-editor";
 export const dynamic = "force-dynamic";
@@ -29,9 +28,7 @@ export default async function PlaytimePage({
         embedded
         title="Playtime unavailable"
         description="We couldn't load these playtime estimates. Please try again."
-      >
-        <SignOutButton />
-      </AuthCard>
+      />
     );
   }
   return (

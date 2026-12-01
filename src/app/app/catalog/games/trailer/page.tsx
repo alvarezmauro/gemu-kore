@@ -4,7 +4,6 @@ import { PageContainer } from "@/components/layout/page-container";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { AuthCard } from "@/features/auth/components/auth-card";
-import { SignOutButton } from "@/features/auth/components/sign-out-button";
 import { getTrailerPageData } from "@/features/games/trailer-queries.server";
 import { TrailerEditor } from "@/features/games/components/trailer-editor";
 export const dynamic = "force-dynamic";
@@ -29,9 +28,7 @@ export default async function TrailerPage({
         embedded
         title="Trailer unavailable"
         description="We couldn't load this catalog trailer. Please try again."
-      >
-        <SignOutButton />
-      </AuthCard>
+      />
     );
   }
   return (

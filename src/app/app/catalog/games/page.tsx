@@ -4,7 +4,6 @@ import { notFound, redirect } from "next/navigation";
 import { PageContainer } from "@/components/layout/page-container";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
-import { SignOutButton } from "@/features/auth/components/sign-out-button";
 import { AuthCard } from "@/features/auth/components/auth-card";
 import { getGameCatalogPageData } from "@/features/games/queries.server";
 import { GameCatalogEditor } from "@/features/games/components/game-catalog-editor";
@@ -35,9 +34,7 @@ export default async function GameCatalogPage({
         embedded
         title="Game catalog unavailable"
         description="We couldn't load the game catalog. Please try again."
-      >
-        <SignOutButton />
-      </AuthCard>
+      />
     );
   }
   const href = (page: number) =>

@@ -8,9 +8,9 @@
     "pnpm": "11.28.8"
   },
   "scripts": {
-    "dev": "pnpm db:generate && next dev",
+    "dev": "pnpm db:generate && next dev --port 3001",
     "build": "pnpm db:generate && next build",
-    "start": "next start",
+    "start": "next start --port 3001",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "pnpm db:generate && next typegen && tsc --noEmit",
     "format": "prettier --write .",
@@ -42,6 +42,7 @@
     "docker:logs": "docker compose --env-file .env.local --profile app logs --follow --tail 100",
     "test:assets": "pnpm db:generate && vitest run --config vitest.assets.config.mts",
     "seed:validate": "tsx scripts/check-console-seeds.ts",
+    "seed:apply": "pnpm db:generate && node --conditions=react-server --import tsx scripts/console-seeds/apply.ts",
     "three:bundle": "tsx scripts/check-three-bundle.ts",
     "three:fixtures": "tsx scripts/write-three-fixtures.ts",
     "three:report": "tsx scripts/collect-three-performance.ts",
@@ -57,7 +58,9 @@
     "docker:prod:build": "docker compose --env-file .env.production -f docker-compose.production.yml build app migrate",
     "docker:prod:up": "docker compose --env-file .env.production -f docker-compose.production.yml up --detach --wait",
     "docker:prod:status": "docker compose --env-file .env.production -f docker-compose.production.yml ps",
-    "docker:prod:down": "docker compose --env-file .env.production -f docker-compose.production.yml down"
+    "docker:prod:down": "docker compose --env-file .env.production -f docker-compose.production.yml down",
+    "seed:images:validate": "node --conditions=react-server --import tsx scripts/console-seeds/apply-images.ts --validate",
+    "seed:images:apply": "pnpm db:generate && node --conditions=react-server --import tsx scripts/console-seeds/apply-images.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "3.1146.0",

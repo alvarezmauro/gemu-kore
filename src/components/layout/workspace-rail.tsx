@@ -2,7 +2,6 @@
 
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { motion } from "motion/react";
-import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HamburgerIcon } from "@/components/ui/hamburger-icon";
 import { useMotionAllowed } from "@/lib/motion/use-motion-preference";
@@ -49,14 +48,8 @@ export function WorkspaceRail({
     return () => desktop.removeEventListener("change", releaseFocusOnMobile);
   }, []);
 
-  const ToggleIcon = expanded ? PanelLeftClose : PanelLeftOpen;
   return (
-    <motion.div
-      className="workspace-rail-slot"
-      initial={false}
-      animate={{ width: expanded ? "15rem" : "4.5rem" }}
-      transition={motionAllowed ? dockTransition : { duration: 0 }}
-    >
+    <div className="workspace-rail-slot" data-expanded={expanded}>
       <motion.aside
         ref={rail}
         aria-label="Workspace sidebar"
@@ -113,19 +106,8 @@ export function WorkspaceRail({
         />
         <div className="rail-footer">
           {action && <div className="rail-action">{action}</div>}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="rail-toggle"
-            aria-label={expanded ? "Collapse sidebar" : "Expand sidebar"}
-            aria-expanded={expanded}
-            aria-controls={navigationId}
-            onClick={() => setExpanded((value) => !value)}
-          >
-            <ToggleIcon aria-hidden="true" />
-          </Button>
         </div>
       </motion.aside>
-    </motion.div>
+    </div>
   );
 }

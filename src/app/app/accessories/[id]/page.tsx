@@ -1,7 +1,6 @@
 import { redirect, notFound } from "next/navigation";
 import { PageContainer } from "@/components/layout/page-container";
 import { AuthCard } from "@/features/auth/components/auth-card";
-import { SignOutButton } from "@/features/auth/components/sign-out-button";
 import { getAccessoryCopyPageData } from "@/features/accessories/copy-queries.server";
 import { AccessoryCopy } from "@/features/accessories/components/accessory-copy";
 export const dynamic = "force-dynamic";
@@ -36,9 +35,7 @@ export default async function AccessoryPage({
         embedded
         title="Accessory unavailable"
         description="We couldn't load this copy right now. Please try again."
-      >
-        <SignOutButton />
-      </AuthCard>
+      />
     );
   }
   return (

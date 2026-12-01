@@ -31,6 +31,27 @@ async function scan(page: Page, info: TestInfo, state: string) {
   for (const colorScheme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme });
     await expect(page.locator("html")).toHaveClass(new RegExp(colorScheme));
+    // Check the resting UI, rather than colors midway through an entrance fade.
+    await page.evaluate(async () => {
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      );
+      const entrances = document
+        .getAnimations()
+        .filter(
+          (animation) =>
+            animation.playState === "running" &&
+            Number.isFinite(
+              Number(animation.effect?.getComputedTiming().endTime),
+            ),
+        );
+      await Promise.race([
+        Promise.all(
+          entrances.map((animation) => animation.finished.catch(() => {})),
+        ),
+        new Promise<void>((resolve) => setTimeout(resolve, 1200)),
+      ]);
+    });
     if (
       [
         "console-selection-0",
@@ -253,7 +274,10 @@ for (const kind of ["console", "game", "accessory"] as const) {
     for (const [index, name] of choices.entries()) {
       await expect(page.getByRole("group", { name: /^Choose / })).toBeVisible();
       await scan(page, info, `${kind}-selection-${index}`);
-      const input = page.locator('[data-slot="command-input"]');
+      const modelStep = kind === "console" && index === 1;
+      const input = modelStep
+        ? page.getByRole("searchbox", { name: "Find models" })
+        : page.locator('[data-slot="command-input"]');
       await tabTo(page, input);
       await expect(input.locator("..")).not.toHaveCSS("box-shadow", "none");
       const inputBounds = (await input.boundingBox())!;
@@ -261,19 +285,35 @@ for (const kind of ["console", "game", "accessory"] as const) {
       expect(inputBounds.y).toBeGreaterThanOrEqual(
         headerBounds.y + headerBounds.height,
       );
-      await page.keyboard.press("Home");
-      // Traverse the actual active-descendant list rather than clicking a result.
-      const option = page.getByRole("option", {
-        name: new RegExp(
-          `^${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:\\s|$)`,
-        ),
-      });
-      for (let move = 0; move < 30; move++) {
-        if ((await option.getAttribute("data-selected")) === "true") break;
-        await page.keyboard.press("ArrowDown");
+      if (modelStep) {
+        const select = page.getByRole("button", { name, exact: true });
+        await tabTo(page, select);
+        await page.keyboard.press("Enter");
+        await expect(select).toHaveAttribute("aria-pressed", "true");
+        const more = page.getByRole("button", {
+          name: "More info about SCPH-1000",
+        });
+        await tabTo(page, more);
+        await page.keyboard.press("Enter");
+        await expect(
+          page.getByRole("region", { name: "Details for SCPH-1000" }),
+        ).toBeVisible();
+        await scan(page, info, "console-model-expanded");
+      } else {
+        await page.keyboard.press("Home");
+        // Traverse the actual active-descendant list rather than clicking a result.
+        const option = page.getByRole("option", {
+          name: new RegExp(
+            `^${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:\\s|$)`,
+          ),
+        });
+        for (let move = 0; move < 30; move++) {
+          if ((await option.getAttribute("data-selected")) === "true") break;
+          await page.keyboard.press("ArrowDown");
+        }
+        await expect(option).toHaveAttribute("data-selected", "true");
+        await page.keyboard.press("Enter");
       }
-      await expect(option).toHaveAttribute("data-selected", "true");
-      await page.keyboard.press("Enter");
       await tabTo(
         page,
         page.getByRole("button", { name: "Continue", exact: true }),
@@ -325,7 +365,7 @@ test("@a11y navigation, appearance and location dialogs trap and restore keyboar
     await expect(sidebar).toHaveCSS("width", "240px");
     await scan(page, info, "expanded-sidebar");
     await sidebar
-      .getByRole("button", { name: "Collapse sidebar", exact: true })
+      .getByRole("button", { name: "Workspace menu", exact: true })
       .focus();
     await page.keyboard.press("Escape");
     await expect(
@@ -485,6 +525,22 @@ test("@a11y shared text, control boundaries and focus tokens meet their surface 
   for (const colorScheme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme });
     await expect(page.locator("html")).toHaveClass(new RegExp(colorScheme));
+    // Check the resting UI, rather than colors midway through an entrance fade.
+    await page.evaluate(async () => {
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      );
+      await Promise.all(
+        document
+          .getAnimations()
+          .filter((animation) =>
+            Number.isFinite(
+              Number(animation.effect?.getComputedTiming().endTime),
+            ),
+          )
+          .map((animation) => animation.finished.catch(() => {})),
+      );
+    });
     const ratios = await page.evaluate(() => {
       const style = getComputedStyle(document.documentElement);
       const color = (name: string) =>

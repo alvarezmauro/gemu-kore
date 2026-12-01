@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
 import { PageContainer } from "@/components/layout/page-container";
 import { AuthCard } from "@/features/auth/components/auth-card";
-import { SignOutButton } from "@/features/auth/components/sign-out-button";
 import { LocationManager } from "@/features/locations/components/location-manager";
 import { getLocationsPageData } from "@/features/locations/queries.server";
 
@@ -18,18 +17,15 @@ export default async function LocationsPage() {
         embedded
         title="Locations unavailable"
         description="We couldn't load locations right now. Please try again in a moment."
-      >
-        <SignOutButton />
-      </AuthCard>
+      />
     );
   }
   return (
-    <PageContainer>
+    <PageContainer className="workspace-enter">
       <LocationManager
         locations={result.locations}
         canManage={result.canManage}
       />
-      <SignOutButton />
     </PageContainer>
   );
 }

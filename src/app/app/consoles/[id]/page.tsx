@@ -2,7 +2,6 @@ import { redirect, notFound } from "next/navigation";
 import { PageContainer } from "@/components/layout/page-container";
 import { PageHeader } from "@/components/layout/page-header";
 import { AuthCard } from "@/features/auth/components/auth-card";
-import { SignOutButton } from "@/features/auth/components/sign-out-button";
 import { getOwnedConsolePageData } from "@/features/consoles/queries.server";
 import { ConsoleDetail } from "@/features/consoles/components/console-detail";
 export const dynamic = "force-dynamic";
@@ -32,9 +31,7 @@ export default async function ConsolePage({
         embedded
         title="Console unavailable"
         description="We couldn't load this copy right now. Please try again."
-      >
-        <SignOutButton />
-      </AuthCard>
+      />
     );
   }
   return (

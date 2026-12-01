@@ -2,7 +2,6 @@ import { redirect } from "next/navigation";
 import { PageContainer } from "@/components/layout/page-container";
 import { PageHeader } from "@/components/layout/page-header";
 import { AuthCard } from "@/features/auth/components/auth-card";
-import { SignOutButton } from "@/features/auth/components/sign-out-button";
 import { getSearchPageData } from "@/features/search/queries.server";
 import { CollectionWorkspace } from "@/features/search/components/collection-workspace";
 export const dynamic = "force-dynamic";
@@ -17,9 +16,7 @@ export default async function SearchPage() {
         embedded
         title="Search unavailable"
         description="We couldn't check your access right now. Please try again."
-      >
-        <SignOutButton />
-      </AuthCard>
+      />
     );
   }
   return (
@@ -29,7 +26,6 @@ export default async function SearchPage() {
         description="Find the consoles, games and accessories you own, including the details of each physical copy."
       />
       <CollectionWorkspace options={result.options} />
-      <SignOutButton />
     </PageContainer>
   );
 }

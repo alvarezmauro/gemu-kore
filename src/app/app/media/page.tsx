@@ -4,7 +4,6 @@ import { PageHeader } from "@/components/layout/page-header";
 import { CopySelector } from "@/features/collection/components/copy-selector";
 import { EmptyState } from "@/components/ui/empty-state";
 import { AuthCard } from "@/features/auth/components/auth-card";
-import { SignOutButton } from "@/features/auth/components/sign-out-button";
 import { MediaManager } from "@/features/media/components/media-manager";
 import { getMediaPageData } from "@/features/media/queries.server";
 
@@ -29,9 +28,7 @@ export default async function MediaPage({
         embedded
         title="Photos unavailable"
         description="We couldn't load photos right now. Please try again in a moment."
-      >
-        <SignOutButton />
-      </AuthCard>
+      />
     );
   }
   return (
@@ -67,7 +64,6 @@ export default async function MediaPage({
           description="Photos belong to physical copies. Once a copy is in your collection, you can add its photos here."
         />
       )}
-      <SignOutButton />
     </PageContainer>
   );
 }

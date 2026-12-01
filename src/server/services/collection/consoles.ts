@@ -96,6 +96,7 @@ export function model(
     regionLock: row.regionLock,
     logoUrl: logo(row.assets),
     imageUrl: image ? `/api/media/private/${image.assetId}` : null,
+    imageCaption: image?.caption ?? null,
   };
 }
 export async function findConsolePlatforms(
@@ -110,10 +111,15 @@ export async function findConsolePlatforms(
         if (!parsed.success || parsed.data.platformId)
           throw new ConsoleError("INVALID_INPUT");
         const { query, page } = parsed.data;
-        const rows = await repository.consolePlatforms(query, page, tx);
+        const { rows, total } = await repository.consolePlatforms(
+          query,
+          page,
+          tx,
+        );
         return {
           items: rows.slice(0, 25).map(platform),
           hasMore: rows.length > 25,
+          totalPages: Math.max(1, Math.ceil(total / 25)),
           page,
         };
       },
@@ -135,7 +141,7 @@ export async function findConsoleModels(
         if (!parsed.success || !parsed.data.platformId)
           throw new ConsoleError("INVALID_INPUT");
         const { query, page, platformId } = parsed.data;
-        const rows = await repository.consoleModels(
+        const { rows, total } = await repository.consoleModels(
           platformId,
           query,
           page,
@@ -144,6 +150,7 @@ export async function findConsoleModels(
         return {
           items: rows.slice(0, 25).map(model),
           hasMore: rows.length > 25,
+          totalPages: Math.max(1, Math.ceil(total / 25)),
           page,
         };
       },

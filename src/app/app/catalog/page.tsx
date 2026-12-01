@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { EmptyState } from "@/components/ui/empty-state";
 import { AuthCard } from "@/features/auth/components/auth-card";
-import { SignOutButton } from "@/features/auth/components/sign-out-button";
 import { catalogKinds, catalogLabels } from "@/features/catalog/contracts";
 import { CatalogEditor } from "@/features/catalog/components/catalog-editor";
 import { getCatalogPageData } from "@/features/catalog/queries.server";
@@ -34,9 +33,7 @@ export default async function CatalogPage({
         embedded
         title="Catalog unavailable"
         description="We couldn't load the catalog. Please try again in a moment."
-      >
-        <SignOutButton />
-      </AuthCard>
+      />
     );
   }
   const { kind, page, archived, selected } = result;

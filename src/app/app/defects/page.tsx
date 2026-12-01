@@ -4,7 +4,6 @@ import { PageHeader } from "@/components/layout/page-header";
 import { CopySelector } from "@/features/collection/components/copy-selector";
 import { EmptyState } from "@/components/ui/empty-state";
 import { AuthCard } from "@/features/auth/components/auth-card";
-import { SignOutButton } from "@/features/auth/components/sign-out-button";
 import { DefectManager } from "@/features/defects/components/defect-manager";
 import { getDefectsPageData } from "@/features/defects/queries.server";
 
@@ -29,9 +28,7 @@ export default async function DefectsPage({
         embedded
         title="Defects unavailable"
         description="We couldn't load defects right now. Please try again in a moment."
-      >
-        <SignOutButton />
-      </AuthCard>
+      />
     );
   }
   return (
@@ -67,7 +64,6 @@ export default async function DefectsPage({
           description="Defects belong to physical copies. Once a copy is in your collection, its condition can be recorded here."
         />
       )}
-      <SignOutButton />
     </PageContainer>
   );
 }

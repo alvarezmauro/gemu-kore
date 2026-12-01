@@ -2,10 +2,9 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Gamepad2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Gamepad2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { MagicCard } from "@/components/magic/magic-card";
 import { BlurFade } from "@/components/magic/blur-fade";
 import { severityLabels } from "@/features/defects/contracts";
 import {
@@ -48,17 +47,17 @@ function IdentityPreview({
   const image = model.imageUrl ?? model.logoUrl ?? platform.logoUrl;
   const [failed, setFailed] = useState<string | null>(null);
   return (
-    <MagicCard>
-      <div className="grid min-w-0 gap-5 p-5 sm:grid-cols-[10rem_1fr]">
-        <div className="flex aspect-[4/3] items-center justify-center rounded-lg bg-stone">
+    <div className="grid min-w-0 gap-5 sm:grid-cols-[10rem_1fr]">
+      <div className="space-y-2">
+        <div className="flex aspect-[3/2] items-center justify-center overflow-hidden rounded-lg bg-stone">
           {image && image !== failed ? (
             <Image
               unoptimized
               src={image}
-              alt={model.name}
+              alt={model.imageCaption ?? model.name}
               width={240}
-              height={180}
-              className="h-full w-full object-contain p-3"
+              height={160}
+              className="h-full w-full object-cover"
               onError={() => setFailed(image)}
             />
           ) : (
@@ -68,41 +67,44 @@ function IdentityPreview({
             </div>
           )}
         </div>
-        <div className="min-w-0 space-y-2 [overflow-wrap:anywhere]">
-          <p className="text-sm text-muted-foreground">{platform.name}</p>
-          <h3 className="font-heading text-xl">{model.name}</h3>
-          <p className="text-sm">
-            {model.modelNumber ?? "Model number unknown"} ·{" "}
-            {model.releaseYear ?? "Year unknown"}
-          </p>
-          <p className="text-sm text-muted-foreground">
-            Platform brand: {platform.manufacturer ?? "Unknown"}
-            <br />
-            Hardware manufacturer: {model.manufacturer ?? "Unknown"}
-          </p>
-          <p className="text-sm">
-            Commercial markets:{" "}
-            {model.markets.length ? model.markets.join(", ") : "Unknown"}
-          </p>
-          <p className="text-sm text-muted-foreground">
-            Region lock:{" "}
-            {model.regionLock === "RESTRICTED"
-              ? "Restricted"
-              : model.regionLock === "UNRESTRICTED"
-                ? "Unrestricted"
-                : model.regionLock === "NOT_APPLICABLE"
-                  ? "Not applicable"
-                  : "Unknown"}
-          </p>
-          {model.identificationStatus === "INCOMPLETE" && (
-            <Badge variant="outline">Identity incomplete</Badge>
-          )}
-          {model.description && (
-            <p className="text-sm text-muted-foreground">{model.description}</p>
-          )}
-        </div>
+        {image && image !== failed && model.imageCaption && (
+          <p className="text-xs text-muted-foreground">{model.imageCaption}</p>
+        )}
       </div>
-    </MagicCard>
+      <div className="min-w-0 space-y-2 [overflow-wrap:anywhere]">
+        <p className="text-sm text-muted-foreground">{platform.name}</p>
+        <h3 className="font-heading text-xl">{model.name}</h3>
+        <p className="text-sm">
+          {model.modelNumber ?? "Model number unknown"} ·{" "}
+          {model.releaseYear ?? "Year unknown"}
+        </p>
+        <p className="text-sm text-muted-foreground">
+          Platform brand: {platform.manufacturer ?? "Unknown"}
+          <br />
+          Hardware manufacturer: {model.manufacturer ?? "Unknown"}
+        </p>
+        <p className="text-sm">
+          Commercial markets:{" "}
+          {model.markets.length ? model.markets.join(", ") : "Unknown"}
+        </p>
+        <p className="text-sm text-muted-foreground">
+          Region lock:{" "}
+          {model.regionLock === "RESTRICTED"
+            ? "Restricted"
+            : model.regionLock === "UNRESTRICTED"
+              ? "Unrestricted"
+              : model.regionLock === "NOT_APPLICABLE"
+                ? "Not applicable"
+                : "Unknown"}
+        </p>
+        {model.identificationStatus === "INCOMPLETE" && (
+          <Badge variant="outline">Identity incomplete</Badge>
+        )}
+        {model.description && (
+          <p className="text-sm text-muted-foreground">{model.description}</p>
+        )}
+      </div>
+    </div>
   );
 }
 export function ConsoleWizard({
@@ -119,6 +121,7 @@ export function ConsoleWizard({
     items: [],
     hasMore: false,
     page: 0,
+    totalPages: 1,
   });
   const [physical, setPhysical] = useState(() =>
     structuredClone(emptyConsolePhysical),
@@ -338,8 +341,50 @@ export function ConsoleWizard({
       setBusy(false);
     }
   }
+  const navigation = (
+    <nav aria-label="Console step navigation" className="console-wizard-dock">
+      {step > 0 && (
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => {
+            setMessage("");
+            setStep(step - 1);
+          }}
+        >
+          <ArrowLeft aria-hidden="true" /> Back
+        </Button>
+      )}
+      {step < 5 ? (
+        <Button type="button" onClick={() => void next()}>
+          {busy ? "Loading…" : "Continue"} <ArrowRight aria-hidden="true" />
+        </Button>
+      ) : (
+        <Button type="button" onClick={() => void save()}>
+          {busy ? "Saving…" : "Save console"}
+        </Button>
+      )}
+    </nav>
+  );
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-6">
+    <div className="console-wizard mx-auto w-full max-w-3xl space-y-6">
+      {!savedId && (
+        <div className="console-wizard-cancel">
+          {busy ? (
+            <Button disabled variant="secondary" aria-label="Cancel">
+              <X aria-hidden="true" />
+              <span className="hidden sm:inline">Cancel</span>
+            </Button>
+          ) : (
+            <Button asChild variant="secondary">
+              <Link href="/app/collection" aria-label="Cancel">
+                <X aria-hidden="true" />
+                <span className="hidden sm:inline">Cancel</span>
+              </Link>
+            </Button>
+          )}
+        </div>
+      )}
       {!savedId && (
         <ol
           aria-label="Add console steps"
@@ -468,6 +513,9 @@ export function ConsoleWizard({
                   <ConsolePicker
                     key={platform!.id}
                     label="models"
+                    renderDetails={(item) => (
+                      <IdentityPreview platform={platform!} model={item} />
+                    )}
                     choices={models}
                     selectedId={model?.id}
                     search={(query, page) =>
@@ -486,17 +534,6 @@ export function ConsoleWizard({
                       `${m.modelNumber ?? "Model number unknown"} · ${m.releaseYear ?? "Year unknown"}${m.identificationStatus === "INCOMPLETE" ? " · Identity incomplete" : ""}`
                     }
                   />
-                  {model && (
-                    <>
-                      <p role="status" className="text-sm">
-                        Selected: {model.name}
-                        {models.items.length === 1 && !models.hasMore
-                          ? " (only active model, selected automatically)"
-                          : ""}
-                      </p>
-                      <IdentityPreview platform={platform!} model={model} />
-                    </>
-                  )}
                 </div>
               )}
               {step === 2 && (
@@ -596,44 +633,10 @@ export function ConsoleWizard({
                 </div>
               )}
             </BlurFade>
-            <div className="flex flex-wrap gap-3">
-              {step > 0 && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => {
-                    setMessage("");
-                    setStep(step - 1);
-                  }}
-                >
-                  Back
-                </Button>
-              )}
-              {step < 5 ? (
-                <Button type="button" onClick={() => void next()}>
-                  {busy ? "Loading…" : "Continue"}
-                </Button>
-              ) : (
-                <Button type="button" onClick={() => void save()}>
-                  {busy ? "Saving…" : "Save console"}
-                </Button>
-              )}
-              {busy ? (
-                <Button type="button" disabled variant="ghost">
-                  Cancel
-                </Button>
-              ) : (
-                <Button asChild variant="ghost">
-                  <Link href="/app/collection">Cancel</Link>
-                </Button>
-              )}
-            </div>
           </fieldset>
-          {platform && step === 0 && (
-            <p role="status" className="text-sm">
-              Selected: {platform.name}
-            </p>
-          )}
+          <fieldset disabled={busy} className="console-wizard-navigation">
+            {navigation}
+          </fieldset>
         </>
       )}
     </div>

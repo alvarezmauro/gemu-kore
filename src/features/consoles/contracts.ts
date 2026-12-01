@@ -21,8 +21,14 @@ export type ConsoleModelOption = {
   regionLock: string | null;
   logoUrl: string | null;
   imageUrl: string | null;
+  imageCaption?: string | null;
 };
-export type ConsoleChoices<T> = { items: T[]; hasMore: boolean; page: number };
+export type ConsoleChoices<T> = {
+  items: T[];
+  hasMore: boolean;
+  page: number;
+  totalPages?: number;
+};
 export type ConsoleResult<T> =
   { status: "success"; data: T } | { status: "error"; message: string };
 export type ConsoleLocation = { id: string; label: string };

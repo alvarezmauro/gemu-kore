@@ -340,7 +340,10 @@ test("reference dashboard fits desktop viewports and its carousel reaches every 
     await expect(
       sidebar.getByRole("button", { name: "Add item", exact: true }),
     ).toBeInViewport();
-    await expect(sidebar).toHaveCSS("width", "240px");
+    await expect(sidebar).toHaveCSS(
+      "width",
+      viewport.width >= 1920 ? "288px" : "240px",
+    );
     await expect(sidebar.locator(".rail-add-label")).toHaveCSS("opacity", "1");
     const expandedBody = await page.locator(".workspace-body").boundingBox();
     const railBounds = await sidebar.boundingBox();
@@ -349,20 +352,22 @@ test("reference dashboard fits desktop viewports and its carousel reaches every 
       sidebar.getByRole("link", { name: "Public collection", exact: true }),
     ).toBeInViewport();
     await expect(
-      sidebar.getByRole("button", { name: "Collapse sidebar", exact: true }),
+      sidebar.getByRole("button", { name: "Workspace menu", exact: true }),
     ).toBeInViewport();
     expect(
       await page.evaluate(() => document.documentElement.scrollHeight),
     ).toBe(fit.pageHeight);
     await sidebar
-      .getByRole("button", { name: "Collapse sidebar", exact: true })
+      .getByRole("button", { name: "Workspace menu", exact: true })
       .click();
     await expect(sidebar).toHaveCSS("width", "72px");
     await expect(sidebar.locator(".rail-add-label")).toHaveCSS("opacity", "0");
     const compactBody = await page.locator(".workspace-body").boundingBox();
-    expect(compactBody!.width).toBeCloseTo(expandedBody!.width + 168);
+    expect(compactBody!.width).toBeCloseTo(
+      expandedBody!.width + (viewport.width >= 1920 ? 216 : 168),
+    );
     await sidebar
-      .getByRole("button", { name: "Expand sidebar", exact: true })
+      .getByRole("button", { name: "Workspace menu", exact: true })
       .click();
   }
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -418,7 +423,7 @@ test("reference dashboard fits desktop viewports and its carousel reaches every 
   await page.emulateMedia({ reducedMotion: "no-preference" });
   // Sample both labels during the same collapse frame to catch instant hiding.
   const fading = await page.evaluate(async () => {
-    document.querySelector<HTMLButtonElement>(".rail-toggle")!.click();
+    document.querySelector<HTMLButtonElement>(".rail-menu-button")!.click();
     // Sample the middle of the actual fade, after React has committed the
     // toggle. A fixed wall-clock delay can run before the first frame on a
     // busy browser host and mistake an unstarted animation for a regression.
@@ -440,7 +445,7 @@ test("reference dashboard fits desktop viewports and its carousel reaches every 
   expect(Math.abs(fading[0] - fading[1])).toBeLessThan(0.1);
   await expect(page.locator(".rail-add-label")).toHaveCSS("opacity", "0");
   await page
-    .getByRole("button", { name: "Expand sidebar", exact: true })
+    .getByRole("button", { name: "Workspace menu", exact: true })
     .click();
   await expect(page.locator(".rail-add-label")).toHaveCSS("opacity", "1");
   await page.getByRole("button", { name: "Add item", exact: true }).click();
@@ -462,6 +467,6 @@ test("reference dashboard fits desktop viewports and its carousel reaches every 
     "true",
   );
   await page
-    .getByRole("button", { name: "Collapse sidebar", exact: true })
+    .getByRole("button", { name: "Workspace menu", exact: true })
     .click();
 });

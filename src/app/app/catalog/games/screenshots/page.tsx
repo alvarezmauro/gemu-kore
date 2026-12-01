@@ -4,7 +4,6 @@ import { PageContainer } from "@/components/layout/page-container";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { AuthCard } from "@/features/auth/components/auth-card";
-import { SignOutButton } from "@/features/auth/components/sign-out-button";
 import { getScreenshotsPageData } from "@/features/games/screenshot-queries.server";
 import { ScreenshotManager } from "@/features/games/components/screenshot-manager";
 export const dynamic = "force-dynamic";
@@ -35,9 +34,7 @@ export default async function ScreenshotsPage({
         embedded
         title="Screenshots unavailable"
         description="We couldn't load this release gallery. Please try again."
-      >
-        <SignOutButton />
-      </AuthCard>
+      />
     );
   }
   return (

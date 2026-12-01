@@ -4,7 +4,6 @@ import { PageContainer } from "@/components/layout/page-container";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { AuthCard } from "@/features/auth/components/auth-card";
-import { SignOutButton } from "@/features/auth/components/sign-out-button";
 import { getMediaPageData } from "@/features/physical-media/queries.server";
 import { CartridgeManager } from "@/features/physical-editions/components/packaging-manager";
 export const dynamic = "force-dynamic";
@@ -29,9 +28,7 @@ export default async function PackagingPage({
         embedded
         title="Cartridges unavailable"
         description="We couldn't load this release. Please try again."
-      >
-        <SignOutButton />
-      </AuthCard>
+      />
     );
   }
   return (

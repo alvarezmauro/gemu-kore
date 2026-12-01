@@ -45,8 +45,8 @@ pnpm dev
 ```
 
 The example credentials are for local development only. PostgreSQL normally binds
-to `127.0.0.1:5433`; MinIO's API/console bind to ports 9000/9001. Next.js normally
-prints [localhost:3000](http://localhost:3000), choosing another port if occupied.
+to `127.0.0.1:5433`; MinIO's API/console bind to ports 9000/9001. Next.js starts at [localhost:3001](http://localhost:3001). If port 3001 is
+occupied, startup fails so the local URL stays predictable.
 The first MinIO build compiles the pinned source and may take several minutes.
 See [Docker development](docs/operations/DOCKER_DEVELOPMENT.md) for ports,
 persistence, restarts and the optional containerized app at
@@ -139,8 +139,8 @@ never use `db push` or reset valuable data. Production uses a separate migrator 
 and startup service, with a restricted application role.
 
 `pnpm seed:validate` checks the sourced console inputs offline: 4 companies,
-5 markets, 19 platforms and 35 hardware entries. It writes no database records.
-There is no bulk seed importer; use the administrator catalog UI for catalog entry.
+21 markets, 19 platforms and 90 hardware entries. It writes no database records.
+Use `pnpm seed:apply --email <verified-admin-email> --dry-run` to preview all seed records, then repeat without `--dry-run` to import them. This local operator command requires an enabled administrator with an existing verified identity, inserts only missing seed keys and preserves existing records. Slug or market-code collisions abort the transaction.
 See the [seed format and coverage](prisma/seed-data/README.md).
 
 ## Deployment, backup and restore

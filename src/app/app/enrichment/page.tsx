@@ -2,7 +2,6 @@ import { notFound, redirect } from "next/navigation";
 import { PageContainer } from "@/components/layout/page-container";
 import { PageHeader } from "@/components/layout/page-header";
 import { AuthCard } from "@/features/auth/components/auth-card";
-import { SignOutButton } from "@/features/auth/components/sign-out-button";
 import { getEnrichmentPageData } from "@/features/enrichment/queries.server";
 import { EnrichmentReviewPanel } from "@/features/enrichment/components/enrichment-review";
 export const dynamic = "force-dynamic";
@@ -27,9 +26,7 @@ export default async function EnrichmentPage({
         embedded
         title="Metadata review unavailable"
         description="We couldn't load this review. Your catalog and copy draft have not been changed. Try again later or continue adding your copy manually."
-      >
-        <SignOutButton />
-      </AuthCard>
+      />
     );
   }
   return (

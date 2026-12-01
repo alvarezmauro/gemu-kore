@@ -4,7 +4,6 @@ import { PageContainer } from "@/components/layout/page-container";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { AuthCard } from "@/features/auth/components/auth-card";
-import { SignOutButton } from "@/features/auth/components/sign-out-button";
 import { MetadataSource } from "@/features/provenance/components/metadata-source";
 import { AccessoryCatalogEditor } from "@/features/accessories/components/accessory-catalog-editor";
 import { getAccessoryCatalogPageData } from "@/features/accessories/queries.server";
@@ -36,9 +35,7 @@ export default async function AccessoryCatalogPage({
         embedded
         title="Accessory catalog unavailable"
         description="We couldn't load the accessory catalog. Please try again."
-      >
-        <SignOutButton />
-      </AuthCard>
+      />
     );
   }
   const href = (page: number) =>

@@ -8,7 +8,14 @@ Run from the project root:
 pnpm seed:validate
 ```
 
-This command reads the four files below, validates them as one complete dataset, reports counts and exits nonzero on an error. It accepts no arguments, loads no environment file, needs no credentials, opens no database connection and fetches no source URLs. Repeating it changes neither files nor catalog data. It is independent of application startup, installation, migrations and production builds. There is deliberately no `db:seed` command or automatic Prisma seed hook yet.
+This command reads the four files below, validates them as one complete dataset, reports counts and exits nonzero on an error. It accepts no arguments, loads no environment file, needs no credentials, opens no database connection and fetches no source URLs. Repeating it changes neither files nor catalog data. It is independent of application startup, installation, migrations and production builds. There is no automatic Prisma seed hook. An explicit local operator command is available:
+
+```sh
+pnpm seed:apply --email <verified-admin-email> --dry-run
+pnpm seed:apply --email <verified-admin-email>
+```
+
+The importer validates every file, checks the current enabled administrator grant and verified identity, takes the catalog write lock, and inserts the full graph atomically with SEED field history and citations. Existing seed keys are preserved; slug/code collisions roll back the whole import. Reruns do not update records or append duplicate history. Dry runs roll back all proposed changes.
 
 ## Files and identity
 
@@ -82,9 +89,9 @@ Each record's `provenance` requires a `sources` array and optionally a `note` (u
 
 Provenance is distinct from ExternalReference and Asset provenance. A citation explains why a seed fact is being proposed; a provider reference identifies a catalog object; neither authorizes downloading or publishing image/model files. A future applicator should persist bounded seed source snapshots with `MetadataChange.origin = SEED`; it must not route these records through the manual action and incorrectly mark them MANUAL. The source check date is not the import execution timestamp.
 
-## Future application contract
+## Application contract
 
-The format is ready for a later, separately implemented applicator. That applicator must satisfy the accepted [domain model](../../docs/architecture/DOMAIN_MODEL.md) and [catalog transaction contract](../../docs/operations/CONSOLE_CATALOG.md):
+The explicit local importer follows the accepted [domain model](../../docs/architecture/DOMAIN_MODEL.md) and [catalog transaction contract](../../docs/operations/CONSOLE_CATALOG.md):
 
 1. Validate the complete dataset before writing. Resolve companies and markets before platforms, then models and explicit relationship rows.
 2. Match existing roots only by their entity's stable seed key. Do not match names or silently attach a seed key to a manually curated row with a matching slug/code. Report that collision for an administrator to resolve.
@@ -93,7 +100,7 @@ The format is ready for a later, separately implemented applicator. That applica
 5. Use current administrator authorization, the existing catalog write lock, domain checks and atomic field-level SEED history. Existing manual fields are never silently overwritten. Imports are not a shortcut around permissions or provenance.
 6. Store resolved relationships as the existing FKs/join rows, never only as JSON. Root and dependent changes belong in one transaction, without HTTP requests during it. Do not create owned copies, user/grant rows, publication choices or asset files from these inputs.
 
-These are requirements for a future writer, not a claim that this task implements database seeding or exercises its idempotence. The validation command is read-only. No database schema change is necessary for this format.
+The validation command remains read-only. The explicit importer requires no schema change and creates no owned copies, media or access grants.
 
 ## Original Task 8.2 starter and evidence
 
@@ -108,3 +115,11 @@ All 66 seed-format/tooling checks and the full 689-test unit/component suite pas
 ## Task 8.3 verification
 
 The expanded graph passes `pnpm seed:validate`, all 690 unit/component tests (including 67 seed-format/tooling checks), typechecking, lint, formatting, local documentation links and whitespace checks. Catalog compatibility now covers every committed record; the new coverage check requires the planned platform families to have physical hardware and source evidence. Repeated offline validation still leaves input hashes unchanged. The original four starter records are unchanged. This data-only expansion does not require database or browser suites; it neither changes the schema/format nor loads records into a database.
+
+## Mega Drive research follow-up
+
+The current graph contains **11 companies, 21 markets, 19 platforms and 90 models**, including 57 Mega Drive/Genesis entries. See [manufacturer and region-lock research](MEGA_DRIVE_MANUFACTURERS_AND_LOCKING.md) for per-model assignments and explicit estimates. Existing catalog corrections are separately reviewed and audited; the seed importer remains insert-only.
+
+## Checked-in console preview images
+
+The optional [image seed manifest and local files](images/README.md) contain 27 reusable reference images assigned to all 57 Mega Drive/Genesis records. Model-specific and representative matches are distinguished explicitly. Use `pnpm seed:images:validate` and the separate `seed:images:apply` command after importing catalog identities; the standard insert-only catalog importer remains unchanged.

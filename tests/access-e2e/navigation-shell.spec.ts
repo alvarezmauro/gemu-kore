@@ -68,7 +68,20 @@ for (const role of ["ADMIN", "EDITOR", "VIEWER"] as const) {
     ];
     for (const route of routes) {
       await page.goto(route);
-      await expect(page.locator(".workspace-header")).toBeVisible();
+      const header = page.locator(".workspace-header");
+      await expect(header).toBeVisible();
+      await expect(
+        header.getByRole("button", { name: "Sign out", exact: true }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: "Sign out", exact: true }),
+      ).toHaveCount(1);
+      await expect(
+        header.getByRole("button", { name: /Search your collection/ }),
+      ).toBeVisible();
+      await expect(header.locator(".workspace-greeting")).toHaveText(
+        "Welcome back, collector.",
+      );
       await open();
       expect(await menu()).toEqual(expected);
       const activeHref = route.startsWith("/app/catalog")
@@ -138,7 +151,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
     const rail = page.locator(".workspace-rail");
     if (!mobile) {
       await rail
-        .getByRole("button", { name: "Collapse sidebar", exact: true })
+        .getByRole("button", { name: "Workspace menu", exact: true })
         .click();
       await expect(rail).toHaveCSS("width", "72px");
     }
@@ -226,7 +239,7 @@ test("sidebar preserves both chosen states across real page navigation", async (
   const rail = page.getByRole("complementary", { name: "Workspace sidebar" });
   await expect(rail).toHaveAttribute("data-expanded", "true");
   await rail
-    .getByRole("button", { name: "Collapse sidebar", exact: true })
+    .getByRole("button", { name: "Workspace menu", exact: true })
     .click();
   await rail.getByRole("link", { name: "Locations", exact: true }).click();
   await expect(page).toHaveURL(/\/app\/locations$/);
@@ -237,7 +250,7 @@ test("sidebar preserves both chosen states across real page navigation", async (
   await expect(page).toHaveURL(/\/app\/collection$/);
   await expect(rail).toHaveAttribute("data-expanded", "false");
   await rail
-    .getByRole("button", { name: "Expand sidebar", exact: true })
+    .getByRole("button", { name: "Workspace menu", exact: true })
     .click();
   await rail.getByRole("link", { name: "Locations", exact: true }).click();
   await expect(page).toHaveURL(/\/app\/locations$/);
@@ -257,3 +270,28 @@ test("sidebar preserves both chosen states across real page navigation", async (
   await page.setViewportSize({ width: 1280, height: 800 });
   await expect(rail).toHaveCSS("width", "240px");
 });
+
+for (const javaScriptEnabled of [false, true]) {
+  test(`sidebar reserves its wide-screen width with JavaScript ${javaScriptEnabled ? "enabled" : "disabled"}`, async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      javaScriptEnabled,
+      ignoreHTTPSErrors: true,
+      viewport: { width: 1920, height: 1080 },
+    });
+    try {
+      await signIn(context, "ADMIN");
+      const page = await context.newPage();
+      await page.goto("https://127.0.0.1:3111/app/locations");
+      const slot = page.locator(".workspace-rail-slot");
+      await expect(slot).toHaveCSS("width", "288px");
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await expect(slot).toHaveCSS("width", "240px");
+      await page.setViewportSize({ width: 1920, height: 1080 });
+      await expect(slot).toHaveCSS("width", "288px");
+    } finally {
+      await context.close();
+    }
+  });
+}

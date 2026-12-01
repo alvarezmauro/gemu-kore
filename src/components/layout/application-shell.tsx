@@ -44,13 +44,7 @@ export function ApplicationShell({
               <span>GemuKore</span>
             </Link>
             <p className="workspace-greeting">
-              {dashboard ? (
-                <>
-                  Welcome back, <strong>collector.</strong>
-                </>
-              ) : (
-                context
-              )}
+              Welcome back, <strong>collector.</strong>
             </p>
           </div>
           <div className="workspace-header-actions">

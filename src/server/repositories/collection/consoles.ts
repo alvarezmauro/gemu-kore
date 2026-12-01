@@ -11,7 +11,7 @@ const images = {
       deliveryClass: "DISPLAY" as const,
     },
   },
-  select: { role: true, assetId: true },
+  select: { role: true, assetId: true, caption: true },
   orderBy: { id: "asc" as const },
   take: 7,
 };
@@ -65,34 +65,45 @@ export async function consolePlatforms(
       EXISTS (SELECT 1 FROM unnest(p.aliases) a WHERE strpos(lower(a), lower(${query})) > 0) OR
       strpos(lower(coalesce(c.name, '')), lower(${query})) > 0
     ) ORDER BY p.name, p.id OFFSET ${page * 25} LIMIT 26`;
-  return tx.consolePlatform.findMany({
+  const counts = await tx.$queryRaw<{ total: bigint }[]>`
+    SELECT count(*) AS total FROM console_platform p LEFT JOIN company c ON c.id = p."manufacturerId"
+    WHERE p."archivedAt" IS NULL AND (
+      strpos(lower(p.name), lower(${query})) > 0 OR
+      EXISTS (SELECT 1 FROM unnest(p.aliases) a WHERE strpos(lower(a), lower(${query})) > 0) OR
+      strpos(lower(coalesce(c.name, '')), lower(${query})) > 0
+    )`;
+  const rows = await tx.consolePlatform.findMany({
     where: { id: { in: ids.map((row) => row.id) } },
     select: platformSelect,
     orderBy: [{ name: "asc" }, { id: "asc" }],
   });
+  return { rows, total: Number(counts[0].total) };
 }
-export function consoleModels(
+export async function consoleModels(
   platformId: string,
   query: string,
   page: number,
   tx: TransactionClient,
 ) {
   const literal = query.replace(/[\\%_]/g, "\\$&");
-  return tx.consoleModel.findMany({
-    where: {
-      platformId,
-      archivedAt: null,
-      platform: { archivedAt: null },
-      OR: [
-        { name: { contains: literal, mode: "insensitive" } },
-        { modelNumber: { contains: literal, mode: "insensitive" } },
-      ],
-    },
+  const where: Prisma.ConsoleModelWhereInput = {
+    platformId,
+    archivedAt: null,
+    platform: { archivedAt: null },
+    OR: [
+      { name: { contains: literal, mode: "insensitive" } },
+      { modelNumber: { contains: literal, mode: "insensitive" } },
+    ],
+  };
+  const total = await tx.consoleModel.count({ where });
+  const rows = await tx.consoleModel.findMany({
+    where,
     select: modelSelect,
     orderBy: [{ name: "asc" }, { id: "asc" }],
     skip: page * 25,
     take: 26,
   });
+  return { rows, total };
 }
 export function createdConsole(id: string, tx: TransactionClient) {
   return tx.collectionItem.findUnique({

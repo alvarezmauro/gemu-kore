@@ -1,7 +1,6 @@
 import { redirect, notFound } from "next/navigation";
 import { PageContainer } from "@/components/layout/page-container";
 import { AuthCard } from "@/features/auth/components/auth-card";
-import { SignOutButton } from "@/features/auth/components/sign-out-button";
 import { getOwnedGamePageData } from "@/features/games/management-queries.server";
 import { GameDetail } from "@/features/games/components/game-detail";
 export const dynamic = "force-dynamic";
@@ -31,9 +30,7 @@ export default async function GamePage({
         embedded
         title="Game unavailable"
         description="We couldn't load this copy right now. Please try again."
-      >
-        <SignOutButton />
-      </AuthCard>
+      />
     );
   }
   return (

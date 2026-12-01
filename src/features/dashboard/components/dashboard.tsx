@@ -54,7 +54,7 @@ const categoryLabels = {
 export function Dashboard({ data: d }: { data: DashboardData }) {
   const latest = d.recent[0];
   return (
-    <div className="dashboard">
+    <div className="dashboard mx-auto w-full max-w-[90rem]">
       <BentoGrid aria-label="Collection overview" className="dashboard-grid">
         <section
           className="collection-hero dashboard-enter"

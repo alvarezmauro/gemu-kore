@@ -2,7 +2,6 @@ import { redirect } from "next/navigation";
 import { PageContainer } from "@/components/layout/page-container";
 import { PageHeader } from "@/components/layout/page-header";
 import { AuthCard } from "@/features/auth/components/auth-card";
-import { SignOutButton } from "@/features/auth/components/sign-out-button";
 import { getSearchPageData } from "@/features/search/queries.server";
 import { CollectionWorkspace } from "@/features/search/components/collection-workspace";
 import Link from "next/link";
@@ -22,13 +21,11 @@ export default async function CollectionPage() {
         embedded
         title="Collection unavailable"
         description="We couldn't check your access right now. Please try again."
-      >
-        <SignOutButton />
-      </AuthCard>
+      />
     );
   }
   return (
-    <PageContainer>
+    <PageContainer className="workspace-enter">
       <PageHeader
         title="Your collection"
         description="Browse your consoles, games and accessories. Each physical copy has its own place here."
@@ -49,7 +46,6 @@ export default async function CollectionPage() {
         }
       />
       <CollectionWorkspace options={result.options} collectionHome />
-      <SignOutButton />
     </PageContainer>
   );
 }

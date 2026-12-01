@@ -2,7 +2,6 @@ import { redirect } from "next/navigation";
 import { PageContainer } from "@/components/layout/page-container";
 import { PageHeader } from "@/components/layout/page-header";
 import { AuthCard } from "@/features/auth/components/auth-card";
-import { SignOutButton } from "@/features/auth/components/sign-out-button";
 import { getGameCreationPageData } from "@/features/games/creation-queries.server";
 import { GameWizard } from "@/features/games/components/game-wizard";
 export const dynamic = "force-dynamic";
@@ -21,9 +20,7 @@ export default async function NewGamePage() {
         embedded
         title="Game creation unavailable"
         description="We couldn't load this form right now. Please try again."
-      >
-        <SignOutButton />
-      </AuthCard>
+      />
     );
   }
   return (

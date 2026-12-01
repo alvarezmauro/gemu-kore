@@ -20,7 +20,7 @@ export function DashboardUnavailable({
       >
         Try again
       </a>
-      <SignOutButton />
+      {!embedded && <SignOutButton />}
     </AuthCard>
   );
 }

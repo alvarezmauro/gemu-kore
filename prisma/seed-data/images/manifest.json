@@ -1,0 +1,781 @@
+{
+  "schemaVersion": 1,
+  "images": [
+    {
+      "key": "japan-model-1",
+      "file": "files/japan-model-1.webp",
+      "sha256": "6f88b42b5f302394a46a097212eafd712a15342abc07f67021f4d5f122156bab",
+      "mimeType": "image/webp",
+      "sourcePage": "https://www.mega-drive.net/jpmd.htm",
+      "sourceImage": "https://www.mega-drive.net/hardware/NTSC_JAPAN_SEGA_Mega_Drive.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://www.mega-drive.net/jpmd.htm. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalFile": "originals/japan-model-1.jpg",
+      "originalSha256": "cfbf6eb70d6d6f4336890ff9d7859edc8f9958322ce7a87040947075910eb7a1",
+      "normalization": "contain-white-1200x800-v1"
+    },
+    {
+      "key": "japan-model-2",
+      "file": "files/japan-model-2.webp",
+      "sha256": "2e412d967ad8e15a4d78cc94ce3a2576eaa47b14c728e71aa31cdd18d62fa59d",
+      "mimeType": "image/webp",
+      "sourcePage": "https://www.mega-drive.net/jpmd.htm",
+      "sourceImage": "https://www.mega-drive.net/hardware/NTSC_JAPAN_SEGA_Mega_Drive_2.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://www.mega-drive.net/jpmd.htm. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalFile": "originals/japan-model-2.jpg",
+      "originalSha256": "c02bfed91ce9d9acd6e7ab416d898b87e7661b5292b0fb27871ec978b832073d",
+      "normalization": "contain-white-1200x800-v1"
+    },
+    {
+      "key": "genesis-model-1",
+      "file": "files/genesis-model-1.webp",
+      "sha256": "e500f8e935d0b96180f8f2ef2af3fc897183d37749d4720e6f172af2d77f776c",
+      "mimeType": "image/webp",
+      "sourcePage": "https://www.mega-drive.net/usmd.htm",
+      "sourceImage": "https://www.mega-drive.net/hardware/NTSC_USA_CANADA_SEGA_Genesis.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://www.mega-drive.net/usmd.htm. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalFile": "originals/genesis-model-1.jpg",
+      "originalSha256": "4a80830ae0cb5dff87a98f2e930981d432b5dc6220a0fd1758807a64b3059c4e",
+      "normalization": "contain-white-1200x800-v1"
+    },
+    {
+      "key": "genesis-model-2",
+      "file": "files/genesis-model-2.webp",
+      "sha256": "081ead92acca6b250b36ec5f212257e9713b5fea22205699b40fda65f2588a37",
+      "mimeType": "image/webp",
+      "sourcePage": "https://www.mega-drive.net/usmd.htm",
+      "sourceImage": "https://www.mega-drive.net/hardware/NTSC_USA_CANADA_SEGA_Genesis_II.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://www.mega-drive.net/usmd.htm. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalFile": "originals/genesis-model-2.jpg",
+      "originalSha256": "aaf1a39515da63b306d9c120a47a66fa4cf2a67d31d9424c9a55af2a5f6d8c04",
+      "normalization": "contain-white-1200x800-v1"
+    },
+    {
+      "key": "genesis-model-3",
+      "file": "files/genesis-model-3.webp",
+      "sha256": "3ead324cfbab835017bf07a3ddf9f8a0966c2dfd9682231a0135e7770110125f",
+      "mimeType": "image/webp",
+      "sourcePage": "https://www.mega-drive.net/usmd.htm",
+      "sourceImage": "https://www.mega-drive.net/hardware/NTSC_USA_CANADA_Majesco_Genesis_3.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://www.mega-drive.net/usmd.htm. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalFile": "originals/genesis-model-3.jpg",
+      "originalSha256": "9249e57943e588c997567a1cc9576735e69a6ee0036f808c84bc7776fafb04a9",
+      "normalization": "contain-white-1200x800-v1"
+    },
+    {
+      "key": "pal-model-1-early",
+      "file": "files/pal-model-1-early.webp",
+      "sha256": "788a4e32936168ee0ea39691d4cb98436d4b29fe443578de1a0632fc1bebd7f0",
+      "mimeType": "image/webp",
+      "sourcePage": "https://www.mega-drive.net/palmd.htm",
+      "sourceImage": "https://www.mega-drive.net/hardware/PAL_SECAM_SEGA_Mega_Drive.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://www.mega-drive.net/palmd.htm. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalFile": "originals/pal-model-1-early.jpg",
+      "originalSha256": "a1a5f7aa88943f89f5dd00f754c746a446fef21c231f495c4eecfcba51b17dde",
+      "normalization": "contain-white-1200x800-v1"
+    },
+    {
+      "key": "pal-model-1-late",
+      "file": "files/pal-model-1-late.webp",
+      "sha256": "47ffd56c3a1bd454998faa265d1fac3755a605c753cd1b3e1bab38ba71b7750d",
+      "mimeType": "image/webp",
+      "sourcePage": "https://retroordenadoresorty.blogspot.com/2021/02/sega-mega-drive-rgb-1991-modelo-1601-09.html",
+      "sourceImage": "https://4.bp.blogspot.com/-GtEJcbryZYg/WQB_1ae2eyI/AAAAAAAAJLw/hKNT2QaC6iI3q6kcQS0E9WKc2eOl3KeyACLcB/s1600/mega%2Bdrive%2Brgb%2Bcon%2Badaptador.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://retroordenadoresorty.blogspot.com/2021/02/sega-mega-drive-rgb-1991-modelo-1601-09.html. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalSha256": "e0759a6150bc6156c06413daa2311c271fd7d158e7aa26ec092dcd8dc04e5637",
+      "normalization": "contain-white-1200x800-v1",
+      "backgroundEdit": "foreground-matte-white-v1"
+    },
+    {
+      "key": "pal-model-2",
+      "file": "files/pal-model-2.webp",
+      "sha256": "defd013f28556396167d9853a0db0215ba994c4f7ce4c18075d8292b173b66aa",
+      "mimeType": "image/webp",
+      "sourcePage": "https://www.mega-drive.net/palmd.htm",
+      "sourceImage": "https://www.mega-drive.net/hardware/PAL_SECAM_SEGA_Mega_Drive_II.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://www.mega-drive.net/palmd.htm. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalFile": "originals/pal-model-2.jpg",
+      "originalSha256": "a5399273ebed8bd794274fc4e8ca5a1bf131daff242c4081985804d3772b06e7",
+      "normalization": "contain-white-1200x800-v1"
+    },
+    {
+      "key": "mega-jet",
+      "file": "files/mega-jet.webp",
+      "sha256": "c0f5e233b435a582e3b3c59032439ab8970b64865553933bd8dc3950b7a91600",
+      "mimeType": "image/webp",
+      "sourcePage": "https://www.mega-drive.net/jpmd.htm",
+      "sourceImage": "https://www.mega-drive.net/hardware/NTSC_JAPAN_SEGA_Mega_Jet.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://www.mega-drive.net/jpmd.htm. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalFile": "originals/mega-jet.jpg",
+      "originalSha256": "c9453fce442c0edb3e1135bd613598240b12823f9b4a6e6cf378aaeaa05dce86",
+      "normalization": "contain-white-1200x800-v1"
+    },
+    {
+      "key": "nomad",
+      "file": "files/nomad.webp",
+      "sha256": "152f0e3e1c751ea4ac3a76ffbf0c8eca9d7f47e786332e46db6ad66a1fb40636",
+      "mimeType": "image/webp",
+      "sourcePage": "https://www.mega-drive.net/usmd.htm",
+      "sourceImage": "https://www.mega-drive.net/hardware/NTSC_USA_CANADA_SEGA_Nomad.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://www.mega-drive.net/usmd.htm. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalFile": "originals/nomad.jpg",
+      "originalSha256": "f5fef66ce604fbdb9ece33162c8b5d88f4d1defe3c45c2de4b7ee842405b2e91",
+      "normalization": "contain-white-1200x800-v1"
+    },
+    {
+      "key": "genesis-cdx",
+      "file": "files/genesis-cdx.webp",
+      "sha256": "888f1223ada26042652c61ed92665e2d4e2f371ca49a69b04a7cb9ffbe89a29e",
+      "mimeType": "image/webp",
+      "sourcePage": "https://www.mega-cd.de/usmcd2.htm",
+      "sourceImage": "https://www.mega-cd.de/hardware/SEGA-CDX_MK4121_big.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://www.mega-cd.de/usmcd2.htm. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalFile": "originals/genesis-cdx.jpg",
+      "originalSha256": "966ff675c6e420f457c08ac6561a8ac3bb1a80e4648d4276b303ecba9bcd6f4e",
+      "normalization": "contain-white-1200x800-v1"
+    },
+    {
+      "key": "multi-mega",
+      "file": "files/multi-mega.webp",
+      "sha256": "3b60776b4d96495c059f31ff96a5119447b9f6afe23a746e4a6696d509ac9d21",
+      "mimeType": "image/webp",
+      "sourcePage": "https://www.mega-cd.de/palmcd2.htm",
+      "sourceImage": "https://www.mega-cd.de/hardware/Multi-Mega_MK-4121-50_big.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://www.mega-cd.de/palmcd2.htm. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalFile": "originals/multi-mega.jpg",
+      "originalSha256": "390e9501c12ec327da47bc60fd69f7b87acb49bf242284e50959804eab838d70",
+      "normalization": "contain-white-1200x800-v1"
+    },
+    {
+      "key": "samsung-super-gamboy",
+      "file": "files/samsung-super-gamboy.webp",
+      "sha256": "f4f4696b10c758ab783cb071455cf7ad6c11ed8d3576c0506f4dddd172318a4d",
+      "mimeType": "image/webp",
+      "sourcePage": "https://www.mega-drive.net/krmd.htm",
+      "sourceImage": "https://www.mega-drive.net/hardware/NTSC_KOREA_Samsung_Super_Gamboy.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://www.mega-drive.net/krmd.htm. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalFile": "originals/samsung-super-gamboy.jpg",
+      "originalSha256": "fbb99ed35a7a503fb03dcc826dc58720be232c7207e4506f94cab600127b9a6b",
+      "normalization": "contain-white-1200x800-v1"
+    },
+    {
+      "key": "samsung-super-aladdin-boy",
+      "file": "files/samsung-super-aladdin-boy.webp",
+      "sha256": "5cd2a224a634d03cb4f02d2fa164b0226dd78da4d79b256faaa40086829c8093",
+      "mimeType": "image/webp",
+      "sourcePage": "https://www.mega-drive.net/krmd.htm",
+      "sourceImage": "https://www.mega-drive.net/hardware/NTSC_KOREA_Samsung_Super_Aladdin_Boy.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://www.mega-drive.net/krmd.htm. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalFile": "originals/samsung-super-aladdin-boy.jpg",
+      "originalSha256": "648f666750769d050e2768ff28f4939d23d87ec339da3e46a9ddfc1dea2471fa",
+      "normalization": "contain-white-1200x800-v1"
+    },
+    {
+      "key": "samsung-super-aladdin-boy-2",
+      "file": "files/samsung-super-aladdin-boy-2.webp",
+      "sha256": "4edf75f35b49083d3aa58f8ecd3eab2760a69855d0650ee443a4269b0ee3a94d",
+      "mimeType": "image/webp",
+      "sourcePage": "https://www.mega-drive.net/krmd.htm",
+      "sourceImage": "https://www.mega-drive.net/hardware/NTSC_KOREA_Samsung_Super_Aladdin_Boy_II.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://www.mega-drive.net/krmd.htm. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalFile": "originals/samsung-super-aladdin-boy-2.jpg",
+      "originalSha256": "61d3e158873222a91098458729580eac76b0da9aa5f178b851daacb3d7d6d982",
+      "normalization": "contain-white-1200x800-v1"
+    },
+    {
+      "key": "hicom-korean-package",
+      "file": "files/hicom-korean-package.webp",
+      "sha256": "2d7228ee8f243bbf75d55cca9043ef8838424c84c1d53bc7d69691ab605633f2",
+      "mimeType": "image/webp",
+      "sourcePage": "https://megabitesblog.wordpress.com/2014/07/19/the-korean-console-conundrum/",
+      "sourceImage": "https://megabitesblog.wordpress.com/wp-content/uploads/2014/07/smdk.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://megabitesblog.wordpress.com/2014/07/19/the-korean-console-conundrum/. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalSha256": "5cff30c0b7c4f6221ba64ec29c80c9dec02caead6dc2d04b6f1cabd04e0bbfd6",
+      "normalization": "contain-white-1200x800-v1",
+      "backgroundEdit": "foreground-matte-white-v1"
+    },
+    {
+      "key": "ibm-teradrive",
+      "file": "files/ibm-teradrive.webp",
+      "sha256": "a12ddc8729dddeb804a9097e1c900f6dd66d5da5b548f64e69025f789a083ca5",
+      "mimeType": "image/webp",
+      "sourcePage": "https://www.mega-drive.net/jpmd.htm",
+      "sourceImage": "https://www.mega-drive.net/hardware/NTSC_JAPAN_SEGA_Teradrive.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://www.mega-drive.net/jpmd.htm. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalFile": "originals/ibm-teradrive.jpg",
+      "originalSha256": "8180cad5b3218ca19739ce3b8028ee67adb5b08c59c21eb149ba029231af7635",
+      "normalization": "contain-white-1200x800-v1"
+    },
+    {
+      "key": "sega-wondermega",
+      "file": "files/sega-wondermega.webp",
+      "sha256": "65d53989e9f38ae598c1c3b9805aab984825cfffd9f9d503ccfaec41cf15c7aa",
+      "mimeType": "image/webp",
+      "sourcePage": "https://www.mega-cd.de/japmcd2.htm",
+      "sourceImage": "https://www.mega-cd.de/hardware/Wondermega_HWM-5010_big.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://www.mega-cd.de/japmcd2.htm. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalFile": "originals/sega-wondermega.jpg",
+      "originalSha256": "fd37f1782e86235edd34515dc7268f1f9c2ba6cbd6ad8c9e2e4ebd376e206b3d",
+      "normalization": "contain-white-1200x800-v1"
+    },
+    {
+      "key": "victor-wondermega",
+      "file": "files/victor-wondermega.webp",
+      "sha256": "b0042c032e18a95b1b25ecdc08cbd195b16a1382979706386a4b85ab041f541b",
+      "mimeType": "image/webp",
+      "sourcePage": "https://www.mega-cd.de/japmcd2.htm",
+      "sourceImage": "https://www.mega-cd.de/hardware/JVC-Wondermega_RG-M1_big.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://www.mega-cd.de/japmcd2.htm. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalFile": "originals/victor-wondermega.jpg",
+      "originalSha256": "d70a740f4215a5668712711180794e54d19fa3e60dc6252b46e05c89b134610f",
+      "normalization": "contain-white-1200x800-v1"
+    },
+    {
+      "key": "victor-wondermega-m2",
+      "file": "files/victor-wondermega-m2.webp",
+      "sha256": "b6231c9092b24af3071726a3408659209bac7a47573f98898d39db5168c7778e",
+      "mimeType": "image/webp",
+      "sourcePage": "https://www.mega-cd.de/japmcd2.htm",
+      "sourceImage": "https://www.mega-cd.de/hardware/JVC-Wondermega_RG-M2_big.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://www.mega-cd.de/japmcd2.htm. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalFile": "originals/victor-wondermega-m2.jpg",
+      "originalSha256": "582860bde90c61e92f908c412d01db658b31f954023665bdcef3f1df15887498",
+      "normalization": "contain-white-1200x800-v1"
+    },
+    {
+      "key": "jvc-xeye",
+      "file": "files/jvc-xeye.webp",
+      "sha256": "1795780d6011ca4777c99e16c31dffb67c51827ce44137ce80bb5d504e443af0",
+      "mimeType": "image/webp",
+      "sourcePage": "https://www.mega-cd.de/usmcd2.htm",
+      "sourceImage": "https://www.mega-cd.de/hardware/JVC-X-Eye_RG-M10BU_big.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://www.mega-cd.de/usmcd2.htm. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalFile": "originals/jvc-xeye.jpg",
+      "originalSha256": "115b2abccac953fd496babd9e1ce81caa190d47e2191ab87eb3d36805cf369ed",
+      "normalization": "contain-white-1200x800-v1"
+    },
+    {
+      "key": "amstrad-mega-pc",
+      "file": "files/amstrad-mega-pc.webp",
+      "sha256": "df5aaa0b4ab446c997fce90a3040ec51b72699872f82fa3dc201af5880cbd9a8",
+      "mimeType": "image/webp",
+      "sourcePage": "https://www.mega-drive.net/usmd.htm",
+      "sourceImage": "https://www.mega-drive.net/hardware/Amstrad_Mega_PC.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://www.mega-drive.net/usmd.htm. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalFile": "originals/amstrad-mega-pc.jpg",
+      "originalSha256": "1dbe1a3835e1e7e26adb92dc85231d83383f571cb8394c8aaf8f3ab5e195597a",
+      "normalization": "contain-white-1200x800-v1"
+    },
+    {
+      "key": "aiwa-csd-gm1",
+      "file": "files/aiwa-csd-gm1.webp",
+      "sha256": "f84f0b8124c2f154160a5a70beedee557483fc5e207a7c723c9de9c0bb430947",
+      "mimeType": "image/webp",
+      "sourcePage": "https://www.mega-cd.de/japmcd2.htm",
+      "sourceImage": "https://www.mega-cd.de/hardware/Aiwa_CSD-GM1_big.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://www.mega-cd.de/japmcd2.htm. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalFile": "originals/aiwa-csd-gm1.jpg",
+      "originalSha256": "28fdf84a9a65b6feb1f9c247e7f8d9a898f227807271debaceb27877e6af5898",
+      "normalization": "contain-white-1200x800-v1"
+    },
+    {
+      "key": "linguaphone",
+      "file": "files/linguaphone.webp",
+      "sha256": "1b42691ed1d8371f88d7799cd4ac5a4126c402a83568765e71212d4a130e2c14",
+      "mimeType": "image/webp",
+      "sourcePage": "https://www.mega-cd.de/japmcd2.htm",
+      "sourceImage": "https://www.mega-cd.de/hardware/Linguaphone-Education-Gear_HLP-0001_big.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://www.mega-cd.de/japmcd2.htm. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalFile": "originals/linguaphone.jpg",
+      "originalSha256": "94a5098ced6e869ad31516344cf63b2182adb2078558cef2bea5383cf0acc764",
+      "normalization": "contain-white-1200x800-v1"
+    },
+    {
+      "key": "comparison-tectoy-ii",
+      "file": "files/comparison-tectoy-ii.webp",
+      "sha256": "4bd1eb80f56453218ccbc6c6274af5a2abadeacfa06c7a5977d3d7afc38a791b",
+      "mimeType": "image/webp",
+      "sourcePage": "https://www.mega-drive.net/brmdsystems.htm",
+      "sourceImage": "https://www.mega-drive.net/hardware/PAL-M_TecToy_Mega_Drive_II.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://www.mega-drive.net/brmdsystems.htm. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalFile": "originals/comparison-tectoy-ii.jpg",
+      "originalSha256": "94c754ce419c38f817743042fa4c2fcdd87116e1f83d8c54cad5ac0dc89a3622",
+      "normalization": "contain-white-1200x800-v1"
+    },
+    {
+      "key": "comparison-tectoy-iii",
+      "file": "files/comparison-tectoy-iii.webp",
+      "sha256": "046de0ad66745e3787eccea0a9456fc5edd7066450a5f329453bb623510ce40c",
+      "mimeType": "image/webp",
+      "sourcePage": "https://www.mega-drive.net/brmdsystems.htm",
+      "sourceImage": "https://www.mega-drive.net/hardware/PAL-M_TecToy_Mega_Drive_III.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://www.mega-drive.net/brmdsystems.htm. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalFile": "originals/comparison-tectoy-iii.jpg",
+      "originalSha256": "1f5b4340760ed3fc178a78d641880dc2ea4b7e327bdc8493e7254ac8271b86b4",
+      "normalization": "contain-white-1200x800-v1"
+    },
+    {
+      "key": "comparison-tectoy-2017",
+      "file": "files/comparison-tectoy-2017.webp",
+      "sha256": "ee932e44346fc3965922d92dead319aca67c0e5f37803b71a8d990ad2323fa8e",
+      "mimeType": "image/webp",
+      "sourcePage": "https://www.ebay.com/itm/254215562301",
+      "sourceImage": "https://i.ebayimg.com/images/g/3uEAAOSwBdBcx6d0/s-l1600.jpg",
+      "author": null,
+      "licenseName": null,
+      "licenseUrl": null,
+      "attribution": "Reference image from https://www.ebay.com/itm/254215562301. Original photographer and reuse license were not independently established; retain the source citation.",
+      "retrievedOn": "2026-12-01",
+      "originalFile": "originals/comparison-tectoy-2017.jpg",
+      "originalSha256": "add8bb7effe467a3109cb1aa4d47e2676bebfabe10679c73992f2fce136e628a",
+      "normalization": "contain-white-1200x800-v1"
+    }
+  ],
+  "assignments": [
+    {
+      "modelSeedKey": "model:sega.mega-drive.haa-2500",
+      "imageKey": "japan-model-1",
+      "match": "REPRESENTATIVE",
+      "note": "Japanese/Asian Model 1 family reference; the exact code HAA-2500 is not verified in this photo. Case legends and regional details may differ."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.haa-2502",
+      "imageKey": "japan-model-2",
+      "match": "EXACT_MODEL",
+      "note": "Mega Drive 2 HAA-2502 (Japan) reference, identified by the source gallery."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.haa-2510",
+      "imageKey": "japan-model-1",
+      "match": "REPRESENTATIVE",
+      "note": "Japanese/Asian Model 1 family reference; the exact code HAA-2510 is not verified in this photo. Case legends and regional details may differ."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.mk-1631",
+      "imageKey": "genesis-model-2",
+      "match": "REPRESENTATIVE",
+      "note": "Genesis Model 2 exterior reference; exact MK-1631 label, producer markings and internal revision are unverified in this photo."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.mk-1631-50",
+      "imageKey": "pal-model-2",
+      "match": "EXACT_MODEL",
+      "note": "Mega Drive II MK-1631-50 (Europe) reference, identified by the source gallery."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.1600-06",
+      "imageKey": "pal-model-1-early",
+      "match": "REPRESENTATIVE",
+      "note": "Early PAL Model 1 exterior reference; the exact 1600-06 regional label is not verified in this photo."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.1601-18",
+      "imageKey": "pal-model-1-late",
+      "match": "REPRESENTATIVE",
+      "note": "Later PAL Model 1 reference (French 1601-09 specimen); exact 1601-18 label and regional connectors are not represented as verified."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.1600-18",
+      "imageKey": "pal-model-1-early",
+      "match": "REPRESENTATIVE",
+      "note": "Early PAL Model 1 exterior reference; the exact 1600-18 regional label is not verified in this photo."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.1600-05",
+      "imageKey": "pal-model-1-early",
+      "match": "REPRESENTATIVE",
+      "note": "Early PAL Model 1 exterior reference; the exact 1600-05 regional label is not verified in this photo."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.1601-05",
+      "imageKey": "pal-model-1-late",
+      "match": "REPRESENTATIVE",
+      "note": "Later PAL Model 1 reference (French 1601-09 specimen); exact 1601-05 label and regional connectors are not represented as verified."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.1601-09",
+      "imageKey": "pal-model-1-late",
+      "match": "EXACT_MODEL",
+      "note": "French 1601-09 collector specimen."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.1600-09",
+      "imageKey": "pal-model-1-early",
+      "match": "REPRESENTATIVE",
+      "note": "Early PAL Model 1 exterior reference; the exact 1600-09 regional label is not verified in this photo."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.mk-4121",
+      "imageKey": "genesis-cdx",
+      "match": "EXACT_MODEL",
+      "note": "Genesis CDX MK-4121 (North America) reference, identified by the source gallery."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.mk-6100",
+      "imageKey": "nomad",
+      "match": "EXACT_MODEL",
+      "note": "Genesis Nomad MK-6100 (North America) reference, identified by the source gallery."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.mk-4121-50",
+      "imageKey": "multi-mega",
+      "match": "EXACT_MODEL",
+      "note": "Multi-Mega MK-4121-50 (Europe) reference, identified by the source gallery."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.mk-1601",
+      "imageKey": "genesis-model-1",
+      "match": "REPRESENTATIVE",
+      "note": "North American Genesis Model 1 reference; exact MK-1601 underside label is not verified."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.mk-1601-22",
+      "imageKey": "genesis-model-1",
+      "match": "REPRESENTATIVE",
+      "note": "North American Genesis Model 1 reference; exact MK-1601-22 underside label is not verified."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.1600-03",
+      "imageKey": "pal-model-1-early",
+      "match": "REPRESENTATIVE",
+      "note": "Early PAL Model 1 exterior reference; the exact 1600-03 regional label is not verified in this photo."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.1600-04",
+      "imageKey": "pal-model-1-early",
+      "match": "REPRESENTATIVE",
+      "note": "Early PAL Model 1 exterior reference; the exact 1600-04 regional label is not verified in this photo."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.1600-10",
+      "imageKey": "pal-model-1-early",
+      "match": "REPRESENTATIVE",
+      "note": "Early PAL Model 1 exterior reference; the exact 1600-10 regional label is not verified in this photo."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.1600-13",
+      "imageKey": "pal-model-1-early",
+      "match": "REPRESENTATIVE",
+      "note": "Early PAL Model 1 exterior reference; the exact 1600-13 regional label is not verified in this photo."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.1600-16",
+      "imageKey": "japan-model-1",
+      "match": "REPRESENTATIVE",
+      "note": "Japanese/Asian Model 1 family reference; the exact code 1600-16 is not verified in this photo. Case legends and regional details may differ."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.1600-20",
+      "imageKey": "pal-model-1-early",
+      "match": "REPRESENTATIVE",
+      "note": "Early PAL Model 1 exterior reference; the exact 1600-20 regional label is not verified in this photo."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.1600-24",
+      "imageKey": "pal-model-1-early",
+      "match": "REPRESENTATIVE",
+      "note": "Early PAL Model 1 exterior reference; the exact 1600-24 regional label is not verified in this photo."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.1601-03",
+      "imageKey": "pal-model-1-late",
+      "match": "REPRESENTATIVE",
+      "note": "Later PAL Model 1 reference (French 1601-09 specimen); exact 1601-03 label and regional connectors are not represented as verified."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.1601-04",
+      "imageKey": "pal-model-1-late",
+      "match": "REPRESENTATIVE",
+      "note": "Later PAL Model 1 reference (French 1601-09 specimen); exact 1601-04 label and regional connectors are not represented as verified."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.1601-07",
+      "imageKey": "japan-model-1",
+      "match": "REPRESENTATIVE",
+      "note": "Japanese/Asian Model 1 family reference; the exact code 1601-07 is not verified in this photo. Case legends and regional details may differ."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.1601-11",
+      "imageKey": "japan-model-1",
+      "match": "REPRESENTATIVE",
+      "note": "Japanese/Asian Model 1 family reference; the exact code 1601-11 is not verified in this photo. Case legends and regional details may differ."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.1601-13",
+      "imageKey": "pal-model-1-late",
+      "match": "REPRESENTATIVE",
+      "note": "Later PAL Model 1 reference (French 1601-09 specimen); exact 1601-13 label and regional connectors are not represented as verified."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.1601-15",
+      "imageKey": "japan-model-1",
+      "match": "REPRESENTATIVE",
+      "note": "Japanese/Asian Model 1 family reference; the exact code 1601-15 is not verified in this photo. Case legends and regional details may differ."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.1601-20",
+      "imageKey": "pal-model-1-late",
+      "match": "REPRESENTATIVE",
+      "note": "Later PAL Model 1 reference (French 1601-09 specimen); exact 1601-20 label and regional connectors are not represented as verified."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.1601-24",
+      "imageKey": "pal-model-1-late",
+      "match": "REPRESENTATIVE",
+      "note": "Later PAL Model 1 reference (French 1601-09 specimen); exact 1601-24 label and regional connectors are not represented as verified."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.mk-1451",
+      "imageKey": "genesis-model-2",
+      "match": "REPRESENTATIVE",
+      "note": "Genesis Model 2 exterior reference; exact MK-1451 label, producer markings and internal revision are unverified in this photo."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.mk-1631a",
+      "imageKey": "genesis-model-2",
+      "match": "REPRESENTATIVE",
+      "note": "Genesis Model 2 exterior reference; exact MK-1631A label, producer markings and internal revision are unverified in this photo."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.mk-1631-07",
+      "imageKey": "japan-model-2",
+      "match": "REPRESENTATIVE",
+      "note": "Asian/Japanese Model 2 family reference; exact export code MK-1631-07, regional settings and case markings are not verified in this photo."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.mk-1631-08",
+      "imageKey": "hicom-korean-package",
+      "match": "REPRESENTATIVE",
+      "note": "Korean Mega Drive 2 retail packaging reference, showing its console illustration; the MK-1631-08 underside label is not visible."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.spc-200",
+      "imageKey": "samsung-super-gamboy",
+      "match": "REPRESENTATIVE",
+      "note": "Samsung Super Gam-Boy family reference; exact SPC-200 code and subrevision are not label-verified."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.spc-200r",
+      "imageKey": "samsung-super-aladdin-boy",
+      "match": "REPRESENTATIVE",
+      "note": "Samsung Model 1 / Super Aladdin Boy family reference; branding varies and the exact SPC-200R label is not verified."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.spc-200v",
+      "imageKey": "samsung-super-aladdin-boy",
+      "match": "REPRESENTATIVE",
+      "note": "Samsung Model 1 / Super Aladdin Boy family reference; branding varies and the exact SPC-200V label is not verified."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.spc-201r",
+      "imageKey": "samsung-super-aladdin-boy",
+      "match": "REPRESENTATIVE",
+      "note": "Samsung Model 1 / Super Aladdin Boy family reference; branding varies and the exact SPC-201R label is not verified."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.spc-1600r",
+      "imageKey": "samsung-super-aladdin-boy-2",
+      "match": "REPRESENTATIVE",
+      "note": "Samsung Super Aladdin Boy II family reference; exact SPC-1600R underside code is unverified."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.spc-201n",
+      "imageKey": "samsung-super-aladdin-boy-2",
+      "match": "REPRESENTATIVE",
+      "note": "Samsung Super Aladdin Boy II family reference; exact SPC-201N underside code is unverified."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.mk-1461",
+      "imageKey": "genesis-model-3",
+      "match": "EXACT_MODEL",
+      "note": "Genesis 3 MK-1461 (United States) reference, identified by the source gallery."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.hmj-0300",
+      "imageKey": "mega-jet",
+      "match": "EXACT_MODEL",
+      "note": "Mega Jet HMJ-0300 (Japan retail) reference, identified by the source gallery."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.teradrive-model-1",
+      "imageKey": "ibm-teradrive",
+      "match": "REPRESENTATIVE",
+      "note": "TeraDrive family reference photographed with a monitor and keyboard; exact teradrive model 1 drive and memory configuration is not verified by the source image."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.teradrive-model-2",
+      "imageKey": "ibm-teradrive",
+      "match": "REPRESENTATIVE",
+      "note": "TeraDrive family reference photographed with a monitor and keyboard; exact teradrive model 2 drive and memory configuration is not verified by the source image."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.teradrive-model-3",
+      "imageKey": "ibm-teradrive",
+      "match": "REPRESENTATIVE",
+      "note": "TeraDrive family reference photographed with a monitor and keyboard; exact teradrive model 3 drive and memory configuration is not verified by the source image."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.wondermega-sega-jp",
+      "imageKey": "sega-wondermega",
+      "match": "EXACT_MODEL",
+      "note": "Wondermega (SEGA, Japan) reference, identified by the source gallery."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.wondermega-victor-jp",
+      "imageKey": "victor-wondermega",
+      "match": "EXACT_MODEL",
+      "note": "Wondermega (Victor, Japan) reference, identified by the source gallery."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.rg-m2",
+      "imageKey": "victor-wondermega-m2",
+      "match": "EXACT_MODEL",
+      "note": "Wondermega M2 RG-M2 (Japan) reference, identified by the source gallery."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.rg-m10bu",
+      "imageKey": "jvc-xeye",
+      "match": "EXACT_MODEL",
+      "note": "JVC X'Eye RG-M10BU (United States) reference, identified by the source gallery."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.amstrad-mega-pc",
+      "imageKey": "amstrad-mega-pc",
+      "match": "EXACT_MODEL",
+      "note": "Amstrad Mega PC (United Kingdom) reference, identified by the source gallery."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.tectoy-mega-drive-iii",
+      "imageKey": "comparison-tectoy-iii",
+      "match": "EXACT_MODEL",
+      "note": "TecToy Mega Drive III (Brazil) reference, identified by the source gallery."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.tectoy-mega-drive-2017",
+      "imageKey": "comparison-tectoy-2017",
+      "match": "EXACT_MODEL",
+      "note": "TecToy 2017 relaunch promotional console image; promotional presentation, not a label photograph."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.csd-gm1",
+      "imageKey": "aiwa-csd-gm1",
+      "match": "EXACT_MODEL",
+      "note": "Aiwa CSD-GM1 (Japan) reference, identified by the source gallery."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.tectoy-mega-drive-ii",
+      "imageKey": "comparison-tectoy-ii",
+      "match": "EXACT_MODEL",
+      "note": "TecToy Mega Drive II (Brazil) reference, identified by the source gallery."
+    },
+    {
+      "modelSeedKey": "model:sega.mega-drive.hlp-0001",
+      "imageKey": "linguaphone",
+      "match": "EXACT_MODEL",
+      "note": "Linguaphone Education Gear HLP-0001 (Japan) reference, identified by the source gallery."
+    }
+  ]
+}

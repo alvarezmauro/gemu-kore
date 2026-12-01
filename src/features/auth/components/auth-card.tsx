@@ -11,7 +11,7 @@ export function AuthCard({
 }: {
   title: string;
   description: string;
-  children: ReactNode;
+  children?: ReactNode;
   embedded?: boolean;
 }) {
   const panel = (

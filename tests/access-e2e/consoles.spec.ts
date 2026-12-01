@@ -51,12 +51,12 @@ async function physical(
   model = "SCPH-1000",
 ) {
   await page
-    .getByRole("option", { name: `Select ${platform}`, exact: true })
+    .getByRole("option", { name: new RegExp(`^Select ${platform}(?:\\s|$)`) })
     .click();
   await next(page);
   if (platform === "PlayStation")
     await page
-      .getByRole("option", { name: `Select ${model}`, exact: true })
+      .getByRole("button", { name: new RegExp(`^Select ${model}(?:\\s|$)`) })
       .click();
   await next(page);
 }
@@ -87,34 +87,117 @@ test("@critical editor creates a private console, defects, photo and both copy-o
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/app/collection");
   await page.getByRole("link", { name: "Add console", exact: true }).click();
+  if (!(info.project.use.isMobile ?? false)) {
+    const row = page.getByRole("option", {
+      name: /^Select PlayStation(?:\s|$)/,
+    });
+    const background = () =>
+      row.evaluate((element) => getComputedStyle(element).backgroundColor);
+    const resting = await background();
+    await row.hover();
+    await expect.poll(background).not.toBe(resting);
+    await page.getByRole("combobox", { name: "Find consoles" }).hover();
+    await expect.poll(background).toBe(resting);
+  }
   await page.getByRole("combobox", { name: "Find consoles" }).fill("psx");
   await page.getByRole("combobox", { name: "Find consoles" }).press("Enter");
+  await expect(page.getByRole("listbox")).toHaveAttribute("aria-busy", "false");
   await expect(
     page.getByRole("option", { name: /^Select PlayStation(?:\s|$)/ }),
   ).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "Find matches" }),
-  ).toBeEnabled();
+  await expect(page.getByRole("button", { name: "Find matches" })).toHaveCount(
+    0,
+  );
   await page
     .getByRole("combobox", { name: "Find consoles" })
     .press("ArrowDown");
   await page.getByRole("combobox", { name: "Find consoles" }).press("Enter");
   await expect(
-    page.getByRole("status").filter({ hasText: "Selected: PlayStation" }),
-  ).toBeVisible();
+    page.getByRole("option", { name: /^Select PlayStation(?:\s|$)/ }),
+  ).toHaveAttribute("aria-current", "true");
   await next(page);
-  const modelSearch = page.getByRole("combobox", { name: "Find models" });
+  const modelSearch = page.getByRole("searchbox", { name: "Find models" });
   await modelSearch.fill("SCPH");
   await modelSearch.press("Enter");
   await expect(
-    page.getByRole("option", { name: /^Select SCPH-1000(?:\s|$)/ }),
-  ).toBeVisible();
+    page.getByRole("list", { name: "models matches" }),
+  ).toHaveAttribute("aria-busy", "false");
   await expect(
-    page.getByRole("button", { name: "Find matches" }),
-  ).toBeEnabled();
+    page.getByRole("button", { name: /^Select SCPH-1000(?:\s|$)/ }),
+  ).toBeVisible();
+  await expect(page.getByRole("button", { name: "Find matches" })).toHaveCount(
+    0,
+  );
+  const details = page.getByRole("button", {
+    name: "More info about SCPH-1000",
+  });
+  await details.click();
+  await expect(
+    page.getByRole("region", { name: "Details for SCPH-1000" }),
+  ).toBeVisible();
+  await page.screenshot({
+    path: info.outputPath("console-model-expanded.png"),
+    fullPage: true,
+  });
+  await page.getByRole("button", { name: "Less info about SCPH-1000" }).click();
+  await expect(
+    page.getByRole("region", { name: "Details for SCPH-1000" }),
+  ).toHaveCount(0);
   await modelSearch.press("ArrowDown");
-  await modelSearch.press("Enter");
+  await page.keyboard.press("Enter");
   await next(page);
+  const serialField = page.getByLabel("Serial number", { exact: true });
+  const boxField = page.getByLabel("Has box", { exact: true });
+  const serialBounds = (await serialField.boundingBox())!;
+  const boxBounds = (await boxField.boundingBox())!;
+  expect(serialBounds.height).toBeCloseTo(boxBounds.height, 1);
+  if ((page.viewportSize()?.width ?? 0) >= 640)
+    await expect
+      .poll(async () => {
+        const positions = await page.evaluate(() => {
+          const serial = document.querySelector<HTMLInputElement>(
+            'input[id="console-serial"]',
+          );
+          const box = document.querySelector<HTMLSelectElement>(
+            'select[id="console-box"]',
+          );
+          return serial && box
+            ? Math.abs(
+                serial.getBoundingClientRect().y -
+                  box.getBoundingClientRect().y,
+              )
+            : null;
+        });
+        return positions;
+      })
+      .toBe(0);
+  const dock = page.getByRole("navigation", {
+    name: "Console step navigation",
+  });
+  const segments = await dock.locator("button").evaluateAll((buttons) =>
+    buttons.map((button) => {
+      const bounds = button.getBoundingClientRect();
+      return { width: bounds.width, left: bounds.left, right: bounds.right };
+    }),
+  );
+  expect(segments).toHaveLength(2);
+  expect(segments[0].width).toBeCloseTo(segments[1].width, 1);
+  expect(segments[0].right).toBeCloseTo(segments[1].left, 1);
+  const cancel = page.getByRole("link", { name: "Cancel", exact: true });
+  const cancelTop = (await cancel.boundingBox())!.y;
+  const dockTop = (await dock.boundingBox())!.y;
+  await page.evaluate(() => window.scrollTo(0, 500));
+  await expect
+    .poll(async () => (await cancel.boundingBox())!.y)
+    .toBeCloseTo(cancelTop, 1);
+  await expect
+    .poll(async () => (await dock.boundingBox())!.y)
+    .toBeCloseTo(dockTop, 1);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.screenshot({
+    path: info.outputPath("console-physical-details.png"),
+    fullPage: true,
+  });
   await page.getByLabel("Serial number", { exact: true }).fill("00001");
   await page.getByLabel("Has box", { exact: true }).selectOption("yes");
   await page.getByLabel("Location", { exact: true }).selectOption(data.shelfId);

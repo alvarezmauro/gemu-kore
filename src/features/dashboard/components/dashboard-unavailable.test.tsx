@@ -34,5 +34,7 @@ it("keeps an unavailable page inside the persistent workspace landmarks", () => 
   expect(
     screen.getByRole("heading", { name: "Overview unavailable" }),
   ).toBeVisible();
-  expect(screen.getByRole("button", { name: "Sign out" })).toBeVisible();
+  expect(
+    screen.queryByRole("button", { name: "Sign out" }),
+  ).not.toBeInTheDocument();
 });

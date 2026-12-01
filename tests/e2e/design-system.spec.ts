@@ -95,7 +95,7 @@ test("dock starts expanded, resizes the page, keeps its state and supports both 
   await expect(rail).toHaveCSS("width", "240px");
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
   await rail
-    .getByRole("button", { name: "Collapse sidebar", exact: true })
+    .getByRole("button", { name: "Workspace menu", exact: true })
     .click();
   await expect(rail).toHaveCSS("width", "72px");
   const bodyBefore = await page.locator(".workspace-body").boundingBox();
@@ -117,7 +117,7 @@ test("dock starts expanded, resizes the page, keeps its state and supports both 
   await page.screenshot({ path: info.outputPath("dock-collapsed.png") });
 
   await rail
-    .getByRole("button", { name: "Expand sidebar", exact: true })
+    .getByRole("button", { name: "Workspace menu", exact: true })
     .click();
   await expect(rail).toHaveCSS("width", "240px");
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
@@ -158,7 +158,7 @@ test("dock starts expanded, resizes the page, keeps its state and supports both 
   await expect(rail).toHaveCSS("width", "72px");
   await trigger.click();
   await rail
-    .getByRole("button", { name: "Collapse sidebar", exact: true })
+    .getByRole("button", { name: "Workspace menu", exact: true })
     .click();
   await expect(rail).toHaveCSS("width", "72px");
   await expect(icon).toHaveAttribute("data-state", "closed");

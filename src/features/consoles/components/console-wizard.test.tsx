@@ -99,7 +99,7 @@ beforeEach(() => {
 function mount() {
   render(
     <ConsoleWizard
-      platforms={{ items: [platform], hasMore: false, page: 0 }}
+      platforms={{ items: [platform], hasMore: false, page: 0, totalPages: 1 }}
       locations={[]}
     />,
   );
@@ -125,6 +125,68 @@ async function review() {
   await next();
   await next();
 }
+it("separates Cancel from the step navigation and omits the selected summary", () => {
+  mount();
+  fireEvent.click(
+    screen.getByRole("option", { name: /^Select PlayStation(?:\s|$)/ }),
+  );
+  const cancel = screen.getByRole("link", { name: "Cancel" });
+  const navigation = screen.getByRole("navigation", {
+    name: "Console step navigation",
+  });
+  expect(navigation).not.toContainElement(cancel);
+  expect(navigation).toContainElement(
+    screen.getByRole("button", { name: "Continue" }),
+  );
+  expect(screen.queryByText(/^Selected:/)).not.toBeInTheDocument();
+});
+it("shows representative-image qualifications beside the model preview", async () => {
+  const caption = "Representative image — exact regional code unverified.";
+  vi.mocked(lookupConsoleModels).mockResolvedValue({
+    status: "success",
+    data: {
+      items: [
+        {
+          ...model,
+          imageUrl: "/api/media/private/example",
+          imageCaption: caption,
+        },
+        {
+          ...model,
+          id: "33333333-3333-4333-8333-333333333333",
+          name: "Another model",
+        },
+      ],
+      hasMore: false,
+      page: 0,
+      totalPages: 1,
+    },
+  });
+  mount();
+  fireEvent.click(
+    screen.getByRole("option", { name: /^Select PlayStation(?:\s|$)/ }),
+  );
+  await next();
+  expect(screen.queryByText(caption)).not.toBeInTheDocument();
+  fireEvent.click(
+    screen.getByRole("button", { name: "More info about SCPH-1000" }),
+  );
+  expect(await screen.findByText(caption)).toBeVisible();
+  expect(screen.getByRole("img", { name: caption })).toBeVisible();
+  expect(
+    screen.getByRole("button", { name: /^Select SCPH-1000/ }),
+  ).toHaveAttribute("aria-pressed", "false");
+  const select = screen.getByRole("button", { name: "Select SCPH-1000" });
+  fireEvent.click(select);
+  expect(select).toHaveAttribute("aria-pressed", "true");
+  const section = select.closest('[data-slot="collapsible"]');
+  expect(section).toHaveClass("bg-primary/15", "ring-primary");
+  expect(section).toContainElement(screen.getByText(caption));
+  fireEvent.click(
+    screen.getByRole("button", { name: "Less info about SCPH-1000" }),
+  );
+  expect(screen.queryByText(caption)).not.toBeInTheDocument();
+});
 it("requires selection, auto-selects a sole model, preserves copy details through Back and saves only from review", async () => {
   mount();
   await next();
@@ -187,6 +249,7 @@ it("requires a choice when there are multiple models", async () => {
       items: [model, { ...model, id: copyId, name: "PS one" }],
       hasMore: false,
       page: 0,
+      totalPages: 1,
     },
   });
   mount();
@@ -199,7 +262,7 @@ it("requires a choice when there are multiple models", async () => {
     "Choose a hardware model",
   );
   fireEvent.click(
-    screen.getByRole("option", { name: /^Select SCPH-1000(?:\s|$)/ }),
+    screen.getByRole("button", { name: /^Select SCPH-1000(?:\s|$)/ }),
   );
   await next();
   expect(screen.getByLabelText("Serial number")).toBeVisible();

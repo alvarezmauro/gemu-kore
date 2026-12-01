@@ -50,6 +50,166 @@
         "sources": [],
         "note": "Country market used for products explicitly listed in Nintendo Australia's product-security declaration."
       }
+    },
+    {
+      "seedKey": "region:ca",
+      "name": "Canada",
+      "slug": "canada",
+      "code": "CA",
+      "provenance": {
+        "sources": [],
+        "note": "Explicit commercial market for sourced hardware identities; not a video standard or a region-lock assertion."
+      }
+    },
+    {
+      "seedKey": "region:nz",
+      "name": "New Zealand",
+      "slug": "new-zealand",
+      "code": "NZ",
+      "provenance": {
+        "sources": [],
+        "note": "Explicit commercial market for sourced hardware identities; not a video standard or a region-lock assertion."
+      }
+    },
+    {
+      "seedKey": "region:gb",
+      "name": "United Kingdom",
+      "slug": "united-kingdom",
+      "code": "GB",
+      "provenance": {
+        "sources": [],
+        "note": "Explicit commercial market for sourced hardware identities; not a video standard or a region-lock assertion."
+      }
+    },
+    {
+      "seedKey": "region:es",
+      "name": "Spain",
+      "slug": "spain",
+      "code": "ES",
+      "provenance": {
+        "sources": [],
+        "note": "Explicit commercial market for sourced hardware identities; not a video standard or a region-lock assertion."
+      }
+    },
+    {
+      "seedKey": "region:fr",
+      "name": "France",
+      "slug": "france",
+      "code": "FR",
+      "provenance": {
+        "sources": [],
+        "note": "Explicit commercial market for sourced hardware identities; not a video standard or a region-lock assertion."
+      }
+    },
+    {
+      "seedKey": "region:it",
+      "name": "Italy",
+      "slug": "italy",
+      "code": "IT",
+      "provenance": {
+        "sources": [],
+        "note": "Explicit commercial market for sourced hardware identities; not a video standard or a region-lock assertion."
+      }
+    },
+    {
+      "seedKey": "region:tw",
+      "name": "Taiwan",
+      "slug": "taiwan",
+      "code": "TW",
+      "provenance": {
+        "sources": [],
+        "note": "Explicit commercial market for sourced hardware identities; not a video standard or a region-lock assertion."
+      }
+    },
+    {
+      "seedKey": "region:de",
+      "name": "Germany",
+      "slug": "germany",
+      "code": "DE",
+      "provenance": {
+        "sources": [],
+        "note": "Explicit commercial market for sourced hardware identities; not a video standard or a region-lock assertion."
+      }
+    },
+    {
+      "seedKey": "region:nl",
+      "name": "Netherlands",
+      "slug": "netherlands",
+      "code": "NL",
+      "provenance": {
+        "sources": [],
+        "note": "Explicit commercial market for sourced hardware identities; not a video standard or a region-lock assertion."
+      }
+    },
+    {
+      "seedKey": "region:scandinavia",
+      "name": "Scandinavia",
+      "slug": "scandinavia",
+      "code": "SCANDINAVIA",
+      "provenance": {
+        "sources": [],
+        "note": "Explicit commercial market for sourced hardware identities; not a video standard or a region-lock assertion."
+      }
+    },
+    {
+      "seedKey": "region:sea",
+      "name": "Southeast Asia",
+      "slug": "southeast-asia",
+      "code": "SEA",
+      "provenance": {
+        "sources": [],
+        "note": "Explicit commercial market for sourced hardware identities; not a video standard or a region-lock assertion."
+      }
+    },
+    {
+      "seedKey": "region:hk",
+      "name": "Hong Kong",
+      "slug": "hong-kong",
+      "code": "HK",
+      "provenance": {
+        "sources": [],
+        "note": "Explicit commercial market for sourced hardware identities; not a video standard or a region-lock assertion."
+      }
+    },
+    {
+      "seedKey": "region:cn",
+      "name": "China",
+      "slug": "china",
+      "code": "CN",
+      "provenance": {
+        "sources": [],
+        "note": "Explicit commercial market for sourced hardware identities; not a video standard or a region-lock assertion."
+      }
+    },
+    {
+      "seedKey": "region:kr",
+      "name": "South Korea",
+      "slug": "south-korea",
+      "code": "KR",
+      "provenance": {
+        "sources": [],
+        "note": "Explicit commercial market for sourced hardware identities; not a video standard or a region-lock assertion."
+      }
+    },
+    {
+      "seedKey": "region:ru",
+      "name": "Russia",
+      "slug": "russia",
+      "code": "RU",
+      "provenance": {
+        "sources": [],
+        "note": "Explicit commercial market for sourced hardware identities; not a video standard or a region-lock assertion."
+      }
+    },
+    {
+      "seedKey": "region:br",
+      "name": "Brazil",
+      "slug": "brazil",
+      "code": "BR",
+      "provenance": {
+        "sources": [],
+        "note": "Explicit commercial market for sourced hardware identities; not a video standard or a region-lock assertion."
+      }
     }
   ]
 }

@@ -9,6 +9,7 @@ export function FormField({
   error,
   children,
   required,
+  hintPosition = "before",
 }: {
   id: string;
   label: string;
@@ -16,21 +17,24 @@ export function FormField({
   error?: string;
   children: ReactNode;
   required?: boolean;
+  hintPosition?: "before" | "after";
 }) {
+  const help = hint ? (
+    <p id={`${id}-hint`} className="text-sm text-muted-foreground">
+      {hint}
+    </p>
+  ) : null;
   return (
-    <div className="space-y-2">
+    <div className="min-w-0 space-y-2">
       <Label htmlFor={id}>
         {label}
         {required && (
           <span className="font-normal text-muted-foreground">(required)</span>
         )}
       </Label>
-      {hint && (
-        <p id={`${id}-hint`} className="text-sm text-muted-foreground">
-          {hint}
-        </p>
-      )}
+      {hintPosition === "before" && help}
       {children}
+      {hintPosition === "after" && help}
       {error && (
         <p id={`${id}-error`} role="alert" className="text-sm text-destructive">
           {error}
